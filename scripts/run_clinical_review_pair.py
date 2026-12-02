@@ -43,7 +43,10 @@ def hash_json(obj):
 
 def starting_orders(case):
     rows = [{"id": r["id"], "text": r["value"]} for r in case["before"]
-            if r["label"] == "初评时在用医嘱" or r["label"].endswith("· 可见医嘱")]
+            if r["label"] == "初评时在用医嘱"
+            or r["label"].endswith("· 可见医嘱")
+            or r["label"].lower().endswith("| active order")
+            or r["label"].lower().endswith("| active standing order")]
     if not rows:
         raise ValueError("Review packet lacks a display-verified prior order")
     return rows

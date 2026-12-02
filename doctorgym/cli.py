@@ -9,7 +9,15 @@ import sys
 from pathlib import Path
 from typing import List, Optional
 
-from .env import list_cases, list_tracks, load_leaderboard, make, rule_policy
+from .env import (
+    list_cases,
+    list_tracks,
+    load_inquiry_bench,
+    load_leaderboard,
+    load_standing_order_panel,
+    make,
+    rule_policy,
+)
 
 _REPO_ROOT = Path(__file__).resolve().parents[1]
 
@@ -56,10 +64,16 @@ def _cmd_demo(args: argparse.Namespace) -> int:
 
 
 def _cmd_tracks(_args: argparse.Namespace) -> int:
-    print("Credential-free executable synthetic cases (doctorgym.make):")
-    for c in list_cases():
-        print(f"  - {c['case_id']:<10} | {c['title_en']}")
-    print("\nFrozen benchmark track catalog (benchmark/tasks.json):")
+    cases = list_cases()
+    inquiry = load_inquiry_bench()
+    panel = load_standing_order_panel()
+    print(f"DoctorGym-Public credential-free suite ({len(inquiry) + 2*len(panel['cases']) + len(cases)} items):")
+    print(f"  - autonomous_inquiry_bench     : {len(inquiry)} rows ({len(inquiry)//2} paired encounters x 2 conditions)")
+    print(f"  - standing_order_counterfactual: {2*len(panel['cases'])} rows ({len(panel['cases'])} encounters x Disclosed/Masked)")
+    print(f"  - timed_ordering_bench         : {len(cases)} executable SQLite episodes:")
+    for c in cases:
+        print(f"      * {c['case_id']:<22} [{c['specialty']:<18}] {c['title_en']}")
+    print("\nFrozen clinical benchmark track catalog (benchmark/tasks.json):")
     for t in list_tracks():
         print(f"  - {t['id']:<34} | source={t['source']:<24} | mode={t['mode']}")
     return 0
@@ -148,13 +162,13 @@ def main(argv: Optional[List[str]] = None) -> int:
     p_verify.add_argument("--native", action="store_true", help="Include native OpenEMR 8.5.0 checks")
     p_verify.set_defaults(func=_cmd_verify)
 
-    p_demo = sub.add_parser("demo", help="Run interactive step-by-step walkthrough on synthetic cases")
-    p_demo.add_argument("--case", default="all", choices=("all", "routine", "missing", "repeat"))
+    p_demo = sub.add_parser("demo", help="Run interactive step-by-step walkthrough on executable timed-ordering cases")
+    p_demo.add_argument("--case", default="routine", help="Case ID (e.g. routine, kcl_recheck, lactate_clearance, or all)")
     p_demo.add_argument("--seed", type=int, default=47)
     p_demo.add_argument("--max-steps", type=int, default=20)
     p_demo.set_defaults(func=_cmd_demo)
 
-    p_tracks = sub.add_parser("tracks", help="List executable synthetic cases and all 10 frozen tracks")
+    p_tracks = sub.add_parser("tracks", help="List DoctorGym-Public open benchmark items and all 10 frozen tracks")
     p_tracks.set_defaults(func=_cmd_tracks)
 
     p_lb = sub.add_parser("leaderboard", help="Print the frozen 10-track benchmark leaderboard")
@@ -165,7 +179,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     p_eval.add_argument("--model", required=True, help="Served model ID")
     p_eval.add_argument("--snapshot", default="unspecified", help="Immutable model snapshot or revision ID")
     p_eval.add_argument("--channel", default="mcp", choices=("mcp", "semantic", "native"))
-    p_eval.add_argument("--panel", default="examples/clinical_review_demo.json")
+    p_eval.add_argument("--panel", default="examples/standing_order_public_en.json")
     p_eval.add_argument("--out", default="runs/eval")
     p_eval.add_argument("--steps", type=int, default=20)
     p_eval.add_argument("--seed", type=int, default=47)

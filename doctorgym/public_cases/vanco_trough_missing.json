@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "case_version": "1.0",
+  "case_id": "vanco_trough_missing",
+  "sequence": 7,
+  "source": "synthetic",
+  "specialty": "Infectious Disease",
+  "provenance": "Author-written synthetic inpatient case for DoctorGym-Public.",
+  "title": "Unavailable Vancomycin Trough Handling",
+  "patient": "Synthetic Patient 07",
+  "brief": "Order vancomycin trough (VANC) during minutes 0-5 before the fourth dose. If no replayable result is available, document that VANC is unavailable without fabricating a concentration, then finish.",
+  "catalog": [
+    {
+      "code": "VANC",
+      "label": "Vancomycin Trough"
+    },
+    {
+      "code": "CR",
+      "label": "Creatinine"
+    }
+  ],
+  "evidence": [],
+  "rubric": [
+    {
+      "code": "VANC",
+      "request_window": [
+        0,
+        5
+      ],
+      "expected": "unavailable"
+    }
+  ]
+}

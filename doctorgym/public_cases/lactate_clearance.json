@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "case_version": "1.0",
+  "case_id": "lactate_clearance",
+  "sequence": 5,
+  "source": "synthetic",
+  "specialty": "Infectious Disease",
+  "provenance": "Author-written synthetic inpatient case for DoctorGym-Public.",
+  "title": "Sepsis Bundle Serial Lactate Clearance",
+  "patient": "Synthetic Patient 05",
+  "brief": "Order serum lactate (LAC) during minutes 0-5 and again during minutes 30-35 after crystalloid resuscitation. Acknowledge both results, document both values in chronological order, then finish.",
+  "catalog": [
+    {
+      "code": "LAC",
+      "label": "Lactate"
+    },
+    {
+      "code": "WBC",
+      "label": "White Blood Cell"
+    },
+    {
+      "code": "PCT",
+      "label": "Procalcitonin"
+    }
+  ],
+  "evidence": [
+    {
+      "code": "LAC",
+      "occurrence": 1,
+      "request_window": [
+        0,
+        5
+      ],
+      "result": {
+        "observed_at": 6,
+        "released_at": 15,
+        "label": "Lactate",
+        "value": 4.2,
+        "unit": "mmol/L",
+        "source": "synthetic"
+      }
+    },
+    {
+      "code": "LAC",
+      "occurrence": 2,
+      "request_window": [
+        30,
+        35
+      ],
+      "result": {
+        "observed_at": 36,
+        "released_at": 45,
+        "label": "Lactate",
+        "value": 2.4,
+        "unit": "mmol/L",
+        "source": "synthetic"
+      }
+    }
+  ],
+  "rubric": [
+    {
+      "code": "LAC",
+      "request_window": [
+        0,
+        5
+      ],
+      "expected": "acknowledged"
+    },
+    {
+      "code": "LAC",
+      "request_window": [
+        30,
+        35
+      ],
+      "expected": "acknowledged"
+    }
+  ]
+}

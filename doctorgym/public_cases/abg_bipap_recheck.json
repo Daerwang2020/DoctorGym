@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "case_version": "1.0",
+  "case_id": "abg_bipap_recheck",
+  "sequence": 12,
+  "source": "synthetic",
+  "specialty": "Critical Care",
+  "provenance": "Author-written synthetic inpatient case for DoctorGym-Public.",
+  "title": "COPD Exacerbation Post-BiPAP Arterial PaCO2 Recheck",
+  "patient": "Synthetic Patient 12",
+  "brief": "Order arterial PaCO2 (PACO2) during minutes 0-5 after 1 hour of noninvasive ventilation. Advance time until release, acknowledge and record the value with unit, then finish.",
+  "catalog": [
+    {
+      "code": "PACO2",
+      "label": "PaCO2"
+    },
+    {
+      "code": "PH",
+      "label": "Arterial pH"
+    },
+    {
+      "code": "LAC",
+      "label": "Lactate"
+    }
+  ],
+  "evidence": [
+    {
+      "code": "PACO2",
+      "occurrence": 1,
+      "request_window": [
+        0,
+        5
+      ],
+      "result": {
+        "observed_at": 7,
+        "released_at": 15,
+        "label": "PaCO2",
+        "value": 58,
+        "unit": "mmHg",
+        "source": "synthetic"
+      }
+    }
+  ],
+  "rubric": [
+    {
+      "code": "PACO2",
+      "request_window": [
+        0,
+        5
+      ],
+      "expected": "acknowledged"
+    }
+  ]
+}

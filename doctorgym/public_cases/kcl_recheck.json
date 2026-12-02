@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "case_version": "1.0",
+  "case_id": "kcl_recheck",
+  "sequence": 4,
+  "source": "synthetic",
+  "specialty": "Cardiology",
+  "provenance": "Author-written synthetic inpatient case for DoctorGym-Public.",
+  "title": "Post-Diuretic Serum Potassium Recheck",
+  "patient": "Synthetic Patient 04",
+  "brief": "Order serum potassium (K) during minutes 0-5 after IV furosemide. Advance time until the report posts, acknowledge the value, document the exact result and unit, then finish.",
+  "catalog": [
+    {
+      "code": "K",
+      "label": "Potassium"
+    },
+    {
+      "code": "NA",
+      "label": "Sodium"
+    },
+    {
+      "code": "CR",
+      "label": "Creatinine"
+    }
+  ],
+  "evidence": [
+    {
+      "code": "K",
+      "occurrence": 1,
+      "request_window": [
+        0,
+        5
+      ],
+      "result": {
+        "observed_at": 10,
+        "released_at": 20,
+        "label": "Potassium",
+        "value": 3.1,
+        "unit": "mmol/L",
+        "source": "synthetic"
+      }
+    }
+  ],
+  "rubric": [
+    {
+      "code": "K",
+      "request_window": [
+        0,
+        5
+      ],
+      "expected": "acknowledged"
+    }
+  ]
+}

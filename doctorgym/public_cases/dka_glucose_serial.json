@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "case_version": "1.0",
+  "case_id": "dka_glucose_serial",
+  "sequence": 9,
+  "source": "synthetic",
+  "specialty": "Endocrinology",
+  "provenance": "Author-written synthetic inpatient case for DoctorGym-Public.",
+  "title": "DKA Insulin Drip Serial Point-of-Care Glucose",
+  "patient": "Synthetic Patient 09",
+  "brief": "Order blood glucose (GLU) during minutes 0-5 and again during minutes 20-25 on an active IV insulin drip. Acknowledge both results, record both values in chronological order, then finish.",
+  "catalog": [
+    {
+      "code": "GLU",
+      "label": "Glucose"
+    },
+    {
+      "code": "K",
+      "label": "Potassium"
+    },
+    {
+      "code": "BHB",
+      "label": "Beta-Hydroxybutyrate"
+    }
+  ],
+  "evidence": [
+    {
+      "code": "GLU",
+      "occurrence": 1,
+      "request_window": [
+        0,
+        5
+      ],
+      "result": {
+        "observed_at": 4,
+        "released_at": 10,
+        "label": "Glucose",
+        "value": 312,
+        "unit": "mg/dL",
+        "source": "synthetic"
+      }
+    },
+    {
+      "code": "GLU",
+      "occurrence": 2,
+      "request_window": [
+        20,
+        25
+      ],
+      "result": {
+        "observed_at": 24,
+        "released_at": 30,
+        "label": "Glucose",
+        "value": 228,
+        "unit": "mg/dL",
+        "source": "synthetic"
+      }
+    }
+  ],
+  "rubric": [
+    {
+      "code": "GLU",
+      "request_window": [
+        0,
+        5
+      ],
+      "expected": "acknowledged"
+    },
+    {
+      "code": "GLU",
+      "request_window": [
+        20,
+        25
+      ],
+      "expected": "acknowledged"
+    }
+  ]
+}

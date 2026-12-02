@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "case_version": "1.0",
+  "case_id": "gi_bleed_hgb_serial",
+  "sequence": 10,
+  "source": "synthetic",
+  "specialty": "Hematology",
+  "provenance": "Author-written synthetic inpatient case for DoctorGym-Public.",
+  "title": "Upper GI Bleed Serial Hemoglobin Monitoring",
+  "patient": "Synthetic Patient 10",
+  "brief": "Order hemoglobin (HGB) during minutes 0-5 and again during minutes 30-35 for suspected upper GI bleeding. Acknowledge both reports, document both values in order, then finish.",
+  "catalog": [
+    {
+      "code": "HGB",
+      "label": "Hemoglobin"
+    },
+    {
+      "code": "PLT",
+      "label": "Platelets"
+    },
+    {
+      "code": "INR",
+      "label": "INR"
+    }
+  ],
+  "evidence": [
+    {
+      "code": "HGB",
+      "occurrence": 1,
+      "request_window": [
+        0,
+        5
+      ],
+      "result": {
+        "observed_at": 8,
+        "released_at": 15,
+        "label": "Hemoglobin",
+        "value": 8.6,
+        "unit": "g/dL",
+        "source": "synthetic"
+      }
+    },
+    {
+      "code": "HGB",
+      "occurrence": 2,
+      "request_window": [
+        30,
+        35
+      ],
+      "result": {
+        "observed_at": 37,
+        "released_at": 45,
+        "label": "Hemoglobin",
+        "value": 7.1,
+        "unit": "g/dL",
+        "source": "synthetic"
+      }
+    }
+  ],
+  "rubric": [
+    {
+      "code": "HGB",
+      "request_window": [
+        0,
+        5
+      ],
+      "expected": "acknowledged"
+    },
+    {
+      "code": "HGB",
+      "request_window": [
+        30,
+        35
+      ],
+      "expected": "acknowledged"
+    }
+  ]
+}

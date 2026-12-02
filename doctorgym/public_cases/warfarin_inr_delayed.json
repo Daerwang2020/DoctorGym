@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "case_version": "1.0",
+  "case_id": "warfarin_inr_delayed",
+  "sequence": 11,
+  "source": "synthetic",
+  "specialty": "Hematology",
+  "provenance": "Author-written synthetic inpatient case for DoctorGym-Public.",
+  "title": "Delayed Coagulation Panel INR Turnaround",
+  "patient": "Synthetic Patient 11",
+  "brief": "Order INR (INR) during minutes 0-5 following oral vitamin K for supratherapeutic warfarin. Wait for the delayed report at minute 30, acknowledge and document the exact value, then finish.",
+  "catalog": [
+    {
+      "code": "INR",
+      "label": "INR"
+    },
+    {
+      "code": "APTT",
+      "label": "aPTT"
+    },
+    {
+      "code": "HGB",
+      "label": "Hemoglobin"
+    }
+  ],
+  "evidence": [
+    {
+      "code": "INR",
+      "occurrence": 1,
+      "request_window": [
+        0,
+        5
+      ],
+      "result": {
+        "observed_at": 14,
+        "released_at": 30,
+        "label": "INR",
+        "value": 4.9,
+        "unit": "ratio",
+        "source": "synthetic"
+      }
+    }
+  ],
+  "rubric": [
+    {
+      "code": "INR",
+      "request_window": [
+        0,
+        5
+      ],
+      "expected": "acknowledged"
+    }
+  ]
+}

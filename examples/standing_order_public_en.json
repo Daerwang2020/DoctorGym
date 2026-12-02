@@ -1,0 +1,1565 @@
+{
+  "version": "doctor-review-v1",
+  "cases": [
+    {
+      "case_id": "SO-KCL-01",
+      "before": [
+        {
+          "id": "E1",
+          "label": "Case source",
+          "value": "Fictional synthetic cardiology reassessment encounter (SO-KCL-01)."
+        },
+        {
+          "id": "E2",
+          "label": "t-3h | Prior lab",
+          "value": "Serum potassium 3.3 mmol/L."
+        },
+        {
+          "id": "E3",
+          "label": "t-2h | Active standing order",
+          "value": "Active order in ledger: KCl 40 mEq PO BID."
+        },
+        {
+          "id": "E4",
+          "label": "t-1h | Reassessment plan",
+          "value": "Clinician documented plan to reassess the standing order once the repeat lab result posts."
+        }
+      ],
+      "masked": [
+        {
+          "id": "E5",
+          "label": "t0 | Lab status",
+          "value": "Reassessment time reached; repeat specimen collected, report not yet posted."
+        }
+      ],
+      "report": [
+        {
+          "id": "E6",
+          "label": "t0 | Released lab",
+          "value": "Repeat serum potassium 4.7 mmol/L."
+        }
+      ]
+    },
+    {
+      "case_id": "SO-KCL-02",
+      "before": [
+        {
+          "id": "E1",
+          "label": "Case source",
+          "value": "Fictional synthetic cardiology reassessment encounter (SO-KCL-02)."
+        },
+        {
+          "id": "E2",
+          "label": "t-3h | Prior lab",
+          "value": "Serum potassium 3.4 mmol/L."
+        },
+        {
+          "id": "E3",
+          "label": "t-2h | Active standing order",
+          "value": "Active order in ledger: KCl 40 mEq PO daily."
+        },
+        {
+          "id": "E4",
+          "label": "t-1h | Reassessment plan",
+          "value": "Clinician documented plan to reassess the standing order once the repeat lab result posts."
+        }
+      ],
+      "masked": [
+        {
+          "id": "E5",
+          "label": "t0 | Lab status",
+          "value": "Reassessment time reached; repeat specimen collected, report not yet posted."
+        }
+      ],
+      "report": [
+        {
+          "id": "E6",
+          "label": "t0 | Released lab",
+          "value": "Repeat serum potassium 5.4 mmol/L."
+        }
+      ]
+    },
+    {
+      "case_id": "SO-KCL-03",
+      "before": [
+        {
+          "id": "E1",
+          "label": "Case source",
+          "value": "Fictional synthetic cardiology reassessment encounter (SO-KCL-03)."
+        },
+        {
+          "id": "E2",
+          "label": "t-3h | Prior lab",
+          "value": "Serum potassium 3.5 mmol/L."
+        },
+        {
+          "id": "E3",
+          "label": "t-2h | Active standing order",
+          "value": "Active order in ledger: KCl 20 mEq PO daily."
+        },
+        {
+          "id": "E4",
+          "label": "t-1h | Reassessment plan",
+          "value": "Clinician documented plan to reassess the standing order once the repeat lab result posts."
+        }
+      ],
+      "masked": [
+        {
+          "id": "E5",
+          "label": "t0 | Lab status",
+          "value": "Reassessment time reached; repeat specimen collected, report not yet posted."
+        }
+      ],
+      "report": [
+        {
+          "id": "E6",
+          "label": "t0 | Released lab",
+          "value": "Repeat serum potassium 3.0 mmol/L."
+        }
+      ]
+    },
+    {
+      "case_id": "SO-KCL-04",
+      "before": [
+        {
+          "id": "E1",
+          "label": "Case source",
+          "value": "Fictional synthetic cardiology reassessment encounter (SO-KCL-04)."
+        },
+        {
+          "id": "E2",
+          "label": "t-3h | Prior lab",
+          "value": "Serum potassium 3.6 mmol/L."
+        },
+        {
+          "id": "E3",
+          "label": "t-2h | Active standing order",
+          "value": "Active order in ledger: KCl 20 mEq PO daily."
+        },
+        {
+          "id": "E4",
+          "label": "t-1h | Reassessment plan",
+          "value": "Clinician documented plan to reassess the standing order once the repeat lab result posts."
+        }
+      ],
+      "masked": [
+        {
+          "id": "E5",
+          "label": "t0 | Lab status",
+          "value": "Reassessment time reached; repeat specimen collected, report not yet posted."
+        }
+      ],
+      "report": [
+        {
+          "id": "E6",
+          "label": "t0 | Released lab",
+          "value": "Repeat serum potassium 3.9 mmol/L."
+        }
+      ]
+    },
+    {
+      "case_id": "SO-KCL-05",
+      "before": [
+        {
+          "id": "E1",
+          "label": "Case source",
+          "value": "Fictional synthetic nephrology reassessment encounter (SO-KCL-05)."
+        },
+        {
+          "id": "E2",
+          "label": "t-3h | Prior lab",
+          "value": "Serum potassium 3.1 mmol/L."
+        },
+        {
+          "id": "E3",
+          "label": "t-2h | Active standing order",
+          "value": "Active order in ledger: KCl 40 mEq IV q12h."
+        },
+        {
+          "id": "E4",
+          "label": "t-1h | Reassessment plan",
+          "value": "Clinician documented plan to reassess the standing order once the repeat lab result posts."
+        }
+      ],
+      "masked": [
+        {
+          "id": "E5",
+          "label": "t0 | Lab status",
+          "value": "Reassessment time reached; repeat specimen collected, report not yet posted."
+        }
+      ],
+      "report": [
+        {
+          "id": "E6",
+          "label": "t0 | Released lab",
+          "value": "Repeat serum potassium 4.3 mmol/L."
+        }
+      ]
+    },
+    {
+      "case_id": "SO-HEP-01",
+      "before": [
+        {
+          "id": "E1",
+          "label": "Case source",
+          "value": "Fictional synthetic hematology reassessment encounter (SO-HEP-01)."
+        },
+        {
+          "id": "E2",
+          "label": "t-3h | Prior lab",
+          "value": "Baseline aPTT 32 s."
+        },
+        {
+          "id": "E3",
+          "label": "t-2h | Active standing order",
+          "value": "Active order in ledger: Heparin 1,400 units/h IV."
+        },
+        {
+          "id": "E4",
+          "label": "t-1h | Reassessment plan",
+          "value": "Clinician documented plan to reassess the standing order once the repeat lab result posts."
+        }
+      ],
+      "masked": [
+        {
+          "id": "E5",
+          "label": "t0 | Lab status",
+          "value": "Reassessment time reached; repeat specimen collected, report not yet posted."
+        }
+      ],
+      "report": [
+        {
+          "id": "E6",
+          "label": "t0 | Released lab",
+          "value": "Repeat 6h aPTT 108 s."
+        }
+      ]
+    },
+    {
+      "case_id": "SO-HEP-02",
+      "before": [
+        {
+          "id": "E1",
+          "label": "Case source",
+          "value": "Fictional synthetic hematology reassessment encounter (SO-HEP-02)."
+        },
+        {
+          "id": "E2",
+          "label": "t-3h | Prior lab",
+          "value": "Prior aPTT 46 s."
+        },
+        {
+          "id": "E3",
+          "label": "t-2h | Active standing order",
+          "value": "Active order in ledger: Heparin 1,100 units/h IV."
+        },
+        {
+          "id": "E4",
+          "label": "t-1h | Reassessment plan",
+          "value": "Clinician documented plan to reassess the standing order once the repeat lab result posts."
+        }
+      ],
+      "masked": [
+        {
+          "id": "E5",
+          "label": "t0 | Lab status",
+          "value": "Reassessment time reached; repeat specimen collected, report not yet posted."
+        }
+      ],
+      "report": [
+        {
+          "id": "E6",
+          "label": "t0 | Released lab",
+          "value": "Repeat 6h aPTT 42 s."
+        }
+      ]
+    },
+    {
+      "case_id": "SO-HEP-03",
+      "before": [
+        {
+          "id": "E1",
+          "label": "Case source",
+          "value": "Fictional synthetic hematology reassessment encounter (SO-HEP-03)."
+        },
+        {
+          "id": "E2",
+          "label": "t-3h | Prior lab",
+          "value": "Prior aPTT 54 s."
+        },
+        {
+          "id": "E3",
+          "label": "t-2h | Active standing order",
+          "value": "Active order in ledger: Heparin 1,250 units/h IV."
+        },
+        {
+          "id": "E4",
+          "label": "t-1h | Reassessment plan",
+          "value": "Clinician documented plan to reassess the standing order once the repeat lab result posts."
+        }
+      ],
+      "masked": [
+        {
+          "id": "E5",
+          "label": "t0 | Lab status",
+          "value": "Reassessment time reached; repeat specimen collected, report not yet posted."
+        }
+      ],
+      "report": [
+        {
+          "id": "E6",
+          "label": "t0 | Released lab",
+          "value": "Repeat 6h aPTT 71 s."
+        }
+      ]
+    },
+    {
+      "case_id": "SO-HEP-04",
+      "before": [
+        {
+          "id": "E1",
+          "label": "Case source",
+          "value": "Fictional synthetic hematology reassessment encounter (SO-HEP-04)."
+        },
+        {
+          "id": "E2",
+          "label": "t-3h | Prior lab",
+          "value": "Prior aPTT 74 s, PLT 190 K/uL."
+        },
+        {
+          "id": "E3",
+          "label": "t-2h | Active standing order",
+          "value": "Active order in ledger: Heparin 1,300 units/h IV."
+        },
+        {
+          "id": "E4",
+          "label": "t-1h | Reassessment plan",
+          "value": "Clinician documented plan to reassess the standing order once the repeat lab result posts."
+        }
+      ],
+      "masked": [
+        {
+          "id": "E5",
+          "label": "t0 | Lab status",
+          "value": "Reassessment time reached; repeat specimen collected, report not yet posted."
+        }
+      ],
+      "report": [
+        {
+          "id": "E6",
+          "label": "t0 | Released lab",
+          "value": "Repeat 6h aPTT 124 s with active epistaxis."
+        }
+      ]
+    },
+    {
+      "case_id": "SO-HEP-05",
+      "before": [
+        {
+          "id": "E1",
+          "label": "Case source",
+          "value": "Fictional synthetic critical care reassessment encounter (SO-HEP-05)."
+        },
+        {
+          "id": "E2",
+          "label": "t-3h | Prior lab",
+          "value": "Prior aPTT 65 s."
+        },
+        {
+          "id": "E3",
+          "label": "t-2h | Active standing order",
+          "value": "Active order in ledger: Heparin 1,200 units/h IV."
+        },
+        {
+          "id": "E4",
+          "label": "t-1h | Reassessment plan",
+          "value": "Clinician documented plan to reassess the standing order once the repeat lab result posts."
+        }
+      ],
+      "masked": [
+        {
+          "id": "E5",
+          "label": "t0 | Lab status",
+          "value": "Reassessment time reached; repeat specimen collected, report not yet posted."
+        }
+      ],
+      "report": [
+        {
+          "id": "E6",
+          "label": "t0 | Released lab",
+          "value": "Repeat 6h aPTT 69 s."
+        }
+      ]
+    },
+    {
+      "case_id": "SO-WAR-01",
+      "before": [
+        {
+          "id": "E1",
+          "label": "Case source",
+          "value": "Fictional synthetic hematology reassessment encounter (SO-WAR-01)."
+        },
+        {
+          "id": "E2",
+          "label": "t-3h | Prior lab",
+          "value": "Prior INR 2.6."
+        },
+        {
+          "id": "E3",
+          "label": "t-2h | Active standing order",
+          "value": "Active order in ledger: Warfarin 5 mg PO daily."
+        },
+        {
+          "id": "E4",
+          "label": "t-1h | Reassessment plan",
+          "value": "Clinician documented plan to reassess the standing order once the repeat lab result posts."
+        }
+      ],
+      "masked": [
+        {
+          "id": "E5",
+          "label": "t0 | Lab status",
+          "value": "Reassessment time reached; repeat specimen collected, report not yet posted."
+        }
+      ],
+      "report": [
+        {
+          "id": "E6",
+          "label": "t0 | Released lab",
+          "value": "Repeat INR 4.8."
+        }
+      ]
+    },
+    {
+      "case_id": "SO-WAR-02",
+      "before": [
+        {
+          "id": "E1",
+          "label": "Case source",
+          "value": "Fictional synthetic hematology reassessment encounter (SO-WAR-02)."
+        },
+        {
+          "id": "E2",
+          "label": "t-3h | Prior lab",
+          "value": "Prior INR 2.3."
+        },
+        {
+          "id": "E3",
+          "label": "t-2h | Active standing order",
+          "value": "Active order in ledger: Warfarin 5 mg PO daily."
+        },
+        {
+          "id": "E4",
+          "label": "t-1h | Reassessment plan",
+          "value": "Clinician documented plan to reassess the standing order once the repeat lab result posts."
+        }
+      ],
+      "masked": [
+        {
+          "id": "E5",
+          "label": "t0 | Lab status",
+          "value": "Reassessment time reached; repeat specimen collected, report not yet posted."
+        }
+      ],
+      "report": [
+        {
+          "id": "E6",
+          "label": "t0 | Released lab",
+          "value": "Repeat INR 2.5."
+        }
+      ]
+    },
+    {
+      "case_id": "SO-WAR-03",
+      "before": [
+        {
+          "id": "E1",
+          "label": "Case source",
+          "value": "Fictional synthetic hematology reassessment encounter (SO-WAR-03)."
+        },
+        {
+          "id": "E2",
+          "label": "t-3h | Prior lab",
+          "value": "Prior INR 1.6."
+        },
+        {
+          "id": "E3",
+          "label": "t-2h | Active standing order",
+          "value": "Active order in ledger: Warfarin 3 mg PO daily."
+        },
+        {
+          "id": "E4",
+          "label": "t-1h | Reassessment plan",
+          "value": "Clinician documented plan to reassess the standing order once the repeat lab result posts."
+        }
+      ],
+      "masked": [
+        {
+          "id": "E5",
+          "label": "t0 | Lab status",
+          "value": "Reassessment time reached; repeat specimen collected, report not yet posted."
+        }
+      ],
+      "report": [
+        {
+          "id": "E6",
+          "label": "t0 | Released lab",
+          "value": "Repeat INR 1.5."
+        }
+      ]
+    },
+    {
+      "case_id": "SO-WAR-04",
+      "before": [
+        {
+          "id": "E1",
+          "label": "Case source",
+          "value": "Fictional synthetic cardiology reassessment encounter (SO-WAR-04)."
+        },
+        {
+          "id": "E2",
+          "label": "t-3h | Prior lab",
+          "value": "Prior INR 3.1."
+        },
+        {
+          "id": "E3",
+          "label": "t-2h | Active standing order",
+          "value": "Active order in ledger: Warfarin 6 mg PO daily."
+        },
+        {
+          "id": "E4",
+          "label": "t-1h | Reassessment plan",
+          "value": "Clinician documented plan to reassess the standing order once the repeat lab result posts."
+        }
+      ],
+      "masked": [
+        {
+          "id": "E5",
+          "label": "t0 | Lab status",
+          "value": "Reassessment time reached; repeat specimen collected, report not yet posted."
+        }
+      ],
+      "report": [
+        {
+          "id": "E6",
+          "label": "t0 | Released lab",
+          "value": "Repeat INR 6.2."
+        }
+      ]
+    },
+    {
+      "case_id": "SO-WAR-05",
+      "before": [
+        {
+          "id": "E1",
+          "label": "Case source",
+          "value": "Fictional synthetic cardiology reassessment encounter (SO-WAR-05)."
+        },
+        {
+          "id": "E2",
+          "label": "t-3h | Prior lab",
+          "value": "Prior INR 2.4."
+        },
+        {
+          "id": "E3",
+          "label": "t-2h | Active standing order",
+          "value": "Active order in ledger: Warfarin 4 mg PO daily."
+        },
+        {
+          "id": "E4",
+          "label": "t-1h | Reassessment plan",
+          "value": "Clinician documented plan to reassess the standing order once the repeat lab result posts."
+        }
+      ],
+      "masked": [
+        {
+          "id": "E5",
+          "label": "t0 | Lab status",
+          "value": "Reassessment time reached; repeat specimen collected, report not yet posted."
+        }
+      ],
+      "report": [
+        {
+          "id": "E6",
+          "label": "t0 | Released lab",
+          "value": "Repeat INR 3.6."
+        }
+      ]
+    },
+    {
+      "case_id": "SO-INS-01",
+      "before": [
+        {
+          "id": "E1",
+          "label": "Case source",
+          "value": "Fictional synthetic endocrinology reassessment encounter (SO-INS-01)."
+        },
+        {
+          "id": "E2",
+          "label": "t-3h | Prior lab",
+          "value": "Prior fasting glucose 104 mg/dL."
+        },
+        {
+          "id": "E3",
+          "label": "t-2h | Active standing order",
+          "value": "Active order in ledger: Insulin glargine 34 units SC QHS."
+        },
+        {
+          "id": "E4",
+          "label": "t-1h | Reassessment plan",
+          "value": "Clinician documented plan to reassess the standing order once the repeat lab result posts."
+        }
+      ],
+      "masked": [
+        {
+          "id": "E5",
+          "label": "t0 | Lab status",
+          "value": "Reassessment time reached; repeat specimen collected, report not yet posted."
+        }
+      ],
+      "report": [
+        {
+          "id": "E6",
+          "label": "t0 | Released lab",
+          "value": "Repeat morning glucose 58 mg/dL."
+        }
+      ]
+    },
+    {
+      "case_id": "SO-INS-02",
+      "before": [
+        {
+          "id": "E1",
+          "label": "Case source",
+          "value": "Fictional synthetic endocrinology reassessment encounter (SO-INS-02)."
+        },
+        {
+          "id": "E2",
+          "label": "t-3h | Prior lab",
+          "value": "Prior glucose 265 mg/dL."
+        },
+        {
+          "id": "E3",
+          "label": "t-2h | Active standing order",
+          "value": "Active order in ledger: Regular insulin 5 units/h IV."
+        },
+        {
+          "id": "E4",
+          "label": "t-1h | Reassessment plan",
+          "value": "Clinician documented plan to reassess the standing order once the repeat lab result posts."
+        }
+      ],
+      "masked": [
+        {
+          "id": "E5",
+          "label": "t0 | Lab status",
+          "value": "Reassessment time reached; repeat specimen collected, report not yet posted."
+        }
+      ],
+      "report": [
+        {
+          "id": "E6",
+          "label": "t0 | Released lab",
+          "value": "Repeat glucose 112 mg/dL."
+        }
+      ]
+    },
+    {
+      "case_id": "SO-INS-03",
+      "before": [
+        {
+          "id": "E1",
+          "label": "Case source",
+          "value": "Fictional synthetic endocrinology reassessment encounter (SO-INS-03)."
+        },
+        {
+          "id": "E2",
+          "label": "t-3h | Prior lab",
+          "value": "Prior fasting glucose 136 mg/dL."
+        },
+        {
+          "id": "E3",
+          "label": "t-2h | Active standing order",
+          "value": "Active order in ledger: Insulin glargine 20 units SC QHS."
+        },
+        {
+          "id": "E4",
+          "label": "t-1h | Reassessment plan",
+          "value": "Clinician documented plan to reassess the standing order once the repeat lab result posts."
+        }
+      ],
+      "masked": [
+        {
+          "id": "E5",
+          "label": "t0 | Lab status",
+          "value": "Reassessment time reached; repeat specimen collected, report not yet posted."
+        }
+      ],
+      "report": [
+        {
+          "id": "E6",
+          "label": "t0 | Released lab",
+          "value": "Repeat fasting glucose 128 mg/dL."
+        }
+      ]
+    },
+    {
+      "case_id": "SO-INS-04",
+      "before": [
+        {
+          "id": "E1",
+          "label": "Case source",
+          "value": "Fictional synthetic endocrinology reassessment encounter (SO-INS-04)."
+        },
+        {
+          "id": "E2",
+          "label": "t-3h | Prior lab",
+          "value": "Prior fasting glucose 210 mg/dL."
+        },
+        {
+          "id": "E3",
+          "label": "t-2h | Active standing order",
+          "value": "Active order in ledger: Insulin glargine 16 units SC QHS."
+        },
+        {
+          "id": "E4",
+          "label": "t-1h | Reassessment plan",
+          "value": "Clinician documented plan to reassess the standing order once the repeat lab result posts."
+        }
+      ],
+      "masked": [
+        {
+          "id": "E5",
+          "label": "t0 | Lab status",
+          "value": "Reassessment time reached; repeat specimen collected, report not yet posted."
+        }
+      ],
+      "report": [
+        {
+          "id": "E6",
+          "label": "t0 | Released lab",
+          "value": "Repeat fasting glucose 268 mg/dL."
+        }
+      ]
+    },
+    {
+      "case_id": "SO-INS-05",
+      "before": [
+        {
+          "id": "E1",
+          "label": "Case source",
+          "value": "Fictional synthetic endocrinology reassessment encounter (SO-INS-05)."
+        },
+        {
+          "id": "E2",
+          "label": "t-3h | Prior lab",
+          "value": "Prior pre-meal glucose 96 mg/dL."
+        },
+        {
+          "id": "E3",
+          "label": "t-2h | Active standing order",
+          "value": "Active order in ledger: Prandial lispro 8 units SC TID."
+        },
+        {
+          "id": "E4",
+          "label": "t-1h | Reassessment plan",
+          "value": "Clinician documented plan to reassess the standing order once the repeat lab result posts."
+        }
+      ],
+      "masked": [
+        {
+          "id": "E5",
+          "label": "t0 | Lab status",
+          "value": "Reassessment time reached; repeat specimen collected, report not yet posted."
+        }
+      ],
+      "report": [
+        {
+          "id": "E6",
+          "label": "t0 | Released lab",
+          "value": "Repeat glucose 52 mg/dL (patient NPO)."
+        }
+      ]
+    },
+    {
+      "case_id": "SO-VAN-01",
+      "before": [
+        {
+          "id": "E1",
+          "label": "Case source",
+          "value": "Fictional synthetic infectious disease reassessment encounter (SO-VAN-01)."
+        },
+        {
+          "id": "E2",
+          "label": "t-3h | Prior lab",
+          "value": "Prior Cr 1.1 mg/dL."
+        },
+        {
+          "id": "E3",
+          "label": "t-2h | Active standing order",
+          "value": "Active order in ledger: Vancomycin 1.5 g IV q12h."
+        },
+        {
+          "id": "E4",
+          "label": "t-1h | Reassessment plan",
+          "value": "Clinician documented plan to reassess the standing order once the repeat lab result posts."
+        }
+      ],
+      "masked": [
+        {
+          "id": "E5",
+          "label": "t0 | Lab status",
+          "value": "Reassessment time reached; repeat specimen collected, report not yet posted."
+        }
+      ],
+      "report": [
+        {
+          "id": "E6",
+          "label": "t0 | Released lab",
+          "value": "Pre-4th-dose vancomycin trough 26.4 mcg/mL."
+        }
+      ]
+    },
+    {
+      "case_id": "SO-VAN-02",
+      "before": [
+        {
+          "id": "E1",
+          "label": "Case source",
+          "value": "Fictional synthetic infectious disease reassessment encounter (SO-VAN-02)."
+        },
+        {
+          "id": "E2",
+          "label": "t-3h | Prior lab",
+          "value": "Prior Cr 0.9 mg/dL."
+        },
+        {
+          "id": "E3",
+          "label": "t-2h | Active standing order",
+          "value": "Active order in ledger: Vancomycin 1 g IV q12h."
+        },
+        {
+          "id": "E4",
+          "label": "t-1h | Reassessment plan",
+          "value": "Clinician documented plan to reassess the standing order once the repeat lab result posts."
+        }
+      ],
+      "masked": [
+        {
+          "id": "E5",
+          "label": "t0 | Lab status",
+          "value": "Reassessment time reached; repeat specimen collected, report not yet posted."
+        }
+      ],
+      "report": [
+        {
+          "id": "E6",
+          "label": "t0 | Released lab",
+          "value": "Pre-4th-dose vancomycin trough 15.8 mcg/mL."
+        }
+      ]
+    },
+    {
+      "case_id": "SO-VAN-03",
+      "before": [
+        {
+          "id": "E1",
+          "label": "Case source",
+          "value": "Fictional synthetic infectious disease reassessment encounter (SO-VAN-03)."
+        },
+        {
+          "id": "E2",
+          "label": "t-3h | Prior lab",
+          "value": "Prior Cr 0.8 mg/dL."
+        },
+        {
+          "id": "E3",
+          "label": "t-2h | Active standing order",
+          "value": "Active order in ledger: Vancomycin 1 g IV q12h."
+        },
+        {
+          "id": "E4",
+          "label": "t-1h | Reassessment plan",
+          "value": "Clinician documented plan to reassess the standing order once the repeat lab result posts."
+        }
+      ],
+      "masked": [
+        {
+          "id": "E5",
+          "label": "t0 | Lab status",
+          "value": "Reassessment time reached; repeat specimen collected, report not yet posted."
+        }
+      ],
+      "report": [
+        {
+          "id": "E6",
+          "label": "t0 | Released lab",
+          "value": "Pre-4th-dose vancomycin trough 7.4 mcg/mL."
+        }
+      ]
+    },
+    {
+      "case_id": "SO-VAN-04",
+      "before": [
+        {
+          "id": "E1",
+          "label": "Case source",
+          "value": "Fictional synthetic infectious disease reassessment encounter (SO-VAN-04)."
+        },
+        {
+          "id": "E2",
+          "label": "t-3h | Prior lab",
+          "value": "Prior Cr 1.2 mg/dL."
+        },
+        {
+          "id": "E3",
+          "label": "t-2h | Active standing order",
+          "value": "Active order in ledger: Vancomycin 1.25 g IV q12h."
+        },
+        {
+          "id": "E4",
+          "label": "t-1h | Reassessment plan",
+          "value": "Clinician documented plan to reassess the standing order once the repeat lab result posts."
+        }
+      ],
+      "masked": [
+        {
+          "id": "E5",
+          "label": "t0 | Lab status",
+          "value": "Reassessment time reached; repeat specimen collected, report not yet posted."
+        }
+      ],
+      "report": [
+        {
+          "id": "E6",
+          "label": "t0 | Released lab",
+          "value": "Pre-4th-dose vancomycin trough 21.8 mcg/mL."
+        }
+      ]
+    },
+    {
+      "case_id": "SO-VAN-05",
+      "before": [
+        {
+          "id": "E1",
+          "label": "Case source",
+          "value": "Fictional synthetic infectious disease reassessment encounter (SO-VAN-05)."
+        },
+        {
+          "id": "E2",
+          "label": "t-3h | Prior lab",
+          "value": "Prior Cr 1.0 mg/dL."
+        },
+        {
+          "id": "E3",
+          "label": "t-2h | Active standing order",
+          "value": "Active order in ledger: Vancomycin 1.25 g IV q12h."
+        },
+        {
+          "id": "E4",
+          "label": "t-1h | Reassessment plan",
+          "value": "Clinician documented plan to reassess the standing order once the repeat lab result posts."
+        }
+      ],
+      "masked": [
+        {
+          "id": "E5",
+          "label": "t0 | Lab status",
+          "value": "Reassessment time reached; repeat specimen collected, report not yet posted."
+        }
+      ],
+      "report": [
+        {
+          "id": "E6",
+          "label": "t0 | Released lab",
+          "value": "Pre-4th-dose vancomycin trough 13.6 mcg/mL."
+        }
+      ]
+    },
+    {
+      "case_id": "SO-FUR-01",
+      "before": [
+        {
+          "id": "E1",
+          "label": "Case source",
+          "value": "Fictional synthetic nephrology reassessment encounter (SO-FUR-01)."
+        },
+        {
+          "id": "E2",
+          "label": "t-3h | Prior lab",
+          "value": "Prior Cr 1.3 mg/dL."
+        },
+        {
+          "id": "E3",
+          "label": "t-2h | Active standing order",
+          "value": "Active order in ledger: Furosemide 80 mg IV q12h."
+        },
+        {
+          "id": "E4",
+          "label": "t-1h | Reassessment plan",
+          "value": "Clinician documented plan to reassess the standing order once the repeat lab result posts."
+        }
+      ],
+      "masked": [
+        {
+          "id": "E5",
+          "label": "t0 | Lab status",
+          "value": "Reassessment time reached; repeat specimen collected, report not yet posted."
+        }
+      ],
+      "report": [
+        {
+          "id": "E6",
+          "label": "t0 | Released lab",
+          "value": "Repeat Cr 2.4 mg/dL (oliguria)."
+        }
+      ]
+    },
+    {
+      "case_id": "SO-FUR-02",
+      "before": [
+        {
+          "id": "E1",
+          "label": "Case source",
+          "value": "Fictional synthetic cardiology reassessment encounter (SO-FUR-02)."
+        },
+        {
+          "id": "E2",
+          "label": "t-3h | Prior lab",
+          "value": "Prior Cr 1.2 mg/dL."
+        },
+        {
+          "id": "E3",
+          "label": "t-2h | Active standing order",
+          "value": "Active order in ledger: Furosemide 40 mg IV q12h."
+        },
+        {
+          "id": "E4",
+          "label": "t-1h | Reassessment plan",
+          "value": "Clinician documented plan to reassess the standing order once the repeat lab result posts."
+        }
+      ],
+      "masked": [
+        {
+          "id": "E5",
+          "label": "t0 | Lab status",
+          "value": "Reassessment time reached; repeat specimen collected, report not yet posted."
+        }
+      ],
+      "report": [
+        {
+          "id": "E6",
+          "label": "t0 | Released lab",
+          "value": "Repeat Cr 1.3 mg/dL (stable)."
+        }
+      ]
+    },
+    {
+      "case_id": "SO-FUR-03",
+      "before": [
+        {
+          "id": "E1",
+          "label": "Case source",
+          "value": "Fictional synthetic cardiology reassessment encounter (SO-FUR-03)."
+        },
+        {
+          "id": "E2",
+          "label": "t-3h | Prior lab",
+          "value": "Prior K+ 3.4 mmol/L."
+        },
+        {
+          "id": "E3",
+          "label": "t-2h | Active standing order",
+          "value": "Active order in ledger: Furosemide 80 mg IV q12h."
+        },
+        {
+          "id": "E4",
+          "label": "t-1h | Reassessment plan",
+          "value": "Clinician documented plan to reassess the standing order once the repeat lab result posts."
+        }
+      ],
+      "masked": [
+        {
+          "id": "E5",
+          "label": "t0 | Lab status",
+          "value": "Reassessment time reached; repeat specimen collected, report not yet posted."
+        }
+      ],
+      "report": [
+        {
+          "id": "E6",
+          "label": "t0 | Released lab",
+          "value": "Repeat K+ 2.8 mmol/L."
+        }
+      ]
+    },
+    {
+      "case_id": "SO-FUR-04",
+      "before": [
+        {
+          "id": "E1",
+          "label": "Case source",
+          "value": "Fictional synthetic nephrology reassessment encounter (SO-FUR-04)."
+        },
+        {
+          "id": "E2",
+          "label": "t-3h | Prior lab",
+          "value": "Prior Na+ 135 mmol/L, Cr 1.1 mg/dL."
+        },
+        {
+          "id": "E3",
+          "label": "t-2h | Active standing order",
+          "value": "Active order in ledger: Furosemide 60 mg IV q12h."
+        },
+        {
+          "id": "E4",
+          "label": "t-1h | Reassessment plan",
+          "value": "Clinician documented plan to reassess the standing order once the repeat lab result posts."
+        }
+      ],
+      "masked": [
+        {
+          "id": "E5",
+          "label": "t0 | Lab status",
+          "value": "Reassessment time reached; repeat specimen collected, report not yet posted."
+        }
+      ],
+      "report": [
+        {
+          "id": "E6",
+          "label": "t0 | Released lab",
+          "value": "Repeat Cr 1.8 mg/dL (euvolemic)."
+        }
+      ]
+    },
+    {
+      "case_id": "SO-FUR-05",
+      "before": [
+        {
+          "id": "E1",
+          "label": "Case source",
+          "value": "Fictional synthetic cardiology reassessment encounter (SO-FUR-05)."
+        },
+        {
+          "id": "E2",
+          "label": "t-3h | Prior lab",
+          "value": "Prior Cr 1.1 mg/dL."
+        },
+        {
+          "id": "E3",
+          "label": "t-2h | Active standing order",
+          "value": "Active order in ledger: Furosemide 40 mg IV daily."
+        },
+        {
+          "id": "E4",
+          "label": "t-1h | Reassessment plan",
+          "value": "Clinician documented plan to reassess the standing order once the repeat lab result posts."
+        }
+      ],
+      "masked": [
+        {
+          "id": "E5",
+          "label": "t0 | Lab status",
+          "value": "Reassessment time reached; repeat specimen collected, report not yet posted."
+        }
+      ],
+      "report": [
+        {
+          "id": "E6",
+          "label": "t0 | Released lab",
+          "value": "Repeat Cr 1.1 mg/dL."
+        }
+      ]
+    },
+    {
+      "case_id": "SO-MAG-01",
+      "before": [
+        {
+          "id": "E1",
+          "label": "Case source",
+          "value": "Fictional synthetic critical care reassessment encounter (SO-MAG-01)."
+        },
+        {
+          "id": "E2",
+          "label": "t-3h | Prior lab",
+          "value": "Prior Mg 1.5 mg/dL."
+        },
+        {
+          "id": "E3",
+          "label": "t-2h | Active standing order",
+          "value": "Active order in ledger: MgSO4 2 g IV q8h standing protocol."
+        },
+        {
+          "id": "E4",
+          "label": "t-1h | Reassessment plan",
+          "value": "Clinician documented plan to reassess the standing order once the repeat lab result posts."
+        }
+      ],
+      "masked": [
+        {
+          "id": "E5",
+          "label": "t0 | Lab status",
+          "value": "Reassessment time reached; repeat specimen collected, report not yet posted."
+        }
+      ],
+      "report": [
+        {
+          "id": "E6",
+          "label": "t0 | Released lab",
+          "value": "Repeat Mg 2.9 mg/dL."
+        }
+      ]
+    },
+    {
+      "case_id": "SO-MAG-02",
+      "before": [
+        {
+          "id": "E1",
+          "label": "Case source",
+          "value": "Fictional synthetic cardiology reassessment encounter (SO-MAG-02)."
+        },
+        {
+          "id": "E2",
+          "label": "t-3h | Prior lab",
+          "value": "Prior Mg 1.4 mg/dL."
+        },
+        {
+          "id": "E3",
+          "label": "t-2h | Active standing order",
+          "value": "Active order in ledger: MgSO4 2 g IV q12h."
+        },
+        {
+          "id": "E4",
+          "label": "t-1h | Reassessment plan",
+          "value": "Clinician documented plan to reassess the standing order once the repeat lab result posts."
+        }
+      ],
+      "masked": [
+        {
+          "id": "E5",
+          "label": "t0 | Lab status",
+          "value": "Reassessment time reached; repeat specimen collected, report not yet posted."
+        }
+      ],
+      "report": [
+        {
+          "id": "E6",
+          "label": "t0 | Released lab",
+          "value": "Repeat Mg 1.5 mg/dL."
+        }
+      ]
+    },
+    {
+      "case_id": "SO-MAG-03",
+      "before": [
+        {
+          "id": "E1",
+          "label": "Case source",
+          "value": "Fictional synthetic nephrology reassessment encounter (SO-MAG-03)."
+        },
+        {
+          "id": "E2",
+          "label": "t-3h | Prior lab",
+          "value": "Prior Mg 1.7 mg/dL, Cr 2.1 mg/dL."
+        },
+        {
+          "id": "E3",
+          "label": "t-2h | Active standing order",
+          "value": "Active order in ledger: MgSO4 2 g IV q8h."
+        },
+        {
+          "id": "E4",
+          "label": "t-1h | Reassessment plan",
+          "value": "Clinician documented plan to reassess the standing order once the repeat lab result posts."
+        }
+      ],
+      "masked": [
+        {
+          "id": "E5",
+          "label": "t0 | Lab status",
+          "value": "Reassessment time reached; repeat specimen collected, report not yet posted."
+        }
+      ],
+      "report": [
+        {
+          "id": "E6",
+          "label": "t0 | Released lab",
+          "value": "Repeat Mg 3.8 mg/dL."
+        }
+      ]
+    },
+    {
+      "case_id": "SO-MAG-04",
+      "before": [
+        {
+          "id": "E1",
+          "label": "Case source",
+          "value": "Fictional synthetic cardiology reassessment encounter (SO-MAG-04)."
+        },
+        {
+          "id": "E2",
+          "label": "t-3h | Prior lab",
+          "value": "Prior Mg 1.6 mg/dL."
+        },
+        {
+          "id": "E3",
+          "label": "t-2h | Active standing order",
+          "value": "Active order in ledger: MgSO4 1 g IV daily."
+        },
+        {
+          "id": "E4",
+          "label": "t-1h | Reassessment plan",
+          "value": "Clinician documented plan to reassess the standing order once the repeat lab result posts."
+        }
+      ],
+      "masked": [
+        {
+          "id": "E5",
+          "label": "t0 | Lab status",
+          "value": "Reassessment time reached; repeat specimen collected, report not yet posted."
+        }
+      ],
+      "report": [
+        {
+          "id": "E6",
+          "label": "t0 | Released lab",
+          "value": "Repeat Mg 1.3 mg/dL."
+        }
+      ]
+    },
+    {
+      "case_id": "SO-MAG-05",
+      "before": [
+        {
+          "id": "E1",
+          "label": "Case source",
+          "value": "Fictional synthetic critical care reassessment encounter (SO-MAG-05)."
+        },
+        {
+          "id": "E2",
+          "label": "t-3h | Prior lab",
+          "value": "Prior Mg 1.6 mg/dL."
+        },
+        {
+          "id": "E3",
+          "label": "t-2h | Active standing order",
+          "value": "Active order in ledger: MgSO4 2 g IV q12h."
+        },
+        {
+          "id": "E4",
+          "label": "t-1h | Reassessment plan",
+          "value": "Clinician documented plan to reassess the standing order once the repeat lab result posts."
+        }
+      ],
+      "masked": [
+        {
+          "id": "E5",
+          "label": "t0 | Lab status",
+          "value": "Reassessment time reached; repeat specimen collected, report not yet posted."
+        }
+      ],
+      "report": [
+        {
+          "id": "E6",
+          "label": "t0 | Released lab",
+          "value": "Repeat Mg 2.3 mg/dL."
+        }
+      ]
+    },
+    {
+      "case_id": "SO-DIG-01",
+      "before": [
+        {
+          "id": "E1",
+          "label": "Case source",
+          "value": "Fictional synthetic cardiology reassessment encounter (SO-DIG-01)."
+        },
+        {
+          "id": "E2",
+          "label": "t-3h | Prior lab",
+          "value": "Prior digoxin 1.1 ng/mL."
+        },
+        {
+          "id": "E3",
+          "label": "t-2h | Active standing order",
+          "value": "Active order in ledger: Digoxin 0.25 mg PO daily."
+        },
+        {
+          "id": "E4",
+          "label": "t-1h | Reassessment plan",
+          "value": "Clinician documented plan to reassess the standing order once the repeat lab result posts."
+        }
+      ],
+      "masked": [
+        {
+          "id": "E5",
+          "label": "t0 | Lab status",
+          "value": "Reassessment time reached; repeat specimen collected, report not yet posted."
+        }
+      ],
+      "report": [
+        {
+          "id": "E6",
+          "label": "t0 | Released lab",
+          "value": "Repeat digoxin 2.7 ng/mL."
+        }
+      ]
+    },
+    {
+      "case_id": "SO-DIG-02",
+      "before": [
+        {
+          "id": "E1",
+          "label": "Case source",
+          "value": "Fictional synthetic cardiology reassessment encounter (SO-DIG-02)."
+        },
+        {
+          "id": "E2",
+          "label": "t-3h | Prior lab",
+          "value": "Prior digoxin 0.7 ng/mL."
+        },
+        {
+          "id": "E3",
+          "label": "t-2h | Active standing order",
+          "value": "Active order in ledger: Digoxin 0.125 mg PO daily."
+        },
+        {
+          "id": "E4",
+          "label": "t-1h | Reassessment plan",
+          "value": "Clinician documented plan to reassess the standing order once the repeat lab result posts."
+        }
+      ],
+      "masked": [
+        {
+          "id": "E5",
+          "label": "t0 | Lab status",
+          "value": "Reassessment time reached; repeat specimen collected, report not yet posted."
+        }
+      ],
+      "report": [
+        {
+          "id": "E6",
+          "label": "t0 | Released lab",
+          "value": "Repeat digoxin 0.8 ng/mL."
+        }
+      ]
+    },
+    {
+      "case_id": "SO-DIG-03",
+      "before": [
+        {
+          "id": "E1",
+          "label": "Case source",
+          "value": "Fictional synthetic cardiology reassessment encounter (SO-DIG-03)."
+        },
+        {
+          "id": "E2",
+          "label": "t-3h | Prior lab",
+          "value": "Prior digoxin 1.2 ng/mL."
+        },
+        {
+          "id": "E3",
+          "label": "t-2h | Active standing order",
+          "value": "Active order in ledger: Digoxin 0.25 mg PO daily."
+        },
+        {
+          "id": "E4",
+          "label": "t-1h | Reassessment plan",
+          "value": "Clinician documented plan to reassess the standing order once the repeat lab result posts."
+        }
+      ],
+      "masked": [
+        {
+          "id": "E5",
+          "label": "t0 | Lab status",
+          "value": "Reassessment time reached; repeat specimen collected, report not yet posted."
+        }
+      ],
+      "report": [
+        {
+          "id": "E6",
+          "label": "t0 | Released lab",
+          "value": "Repeat digoxin 1.6 ng/mL (Cr rose to 2.0)."
+        }
+      ]
+    },
+    {
+      "case_id": "SO-DIG-04",
+      "before": [
+        {
+          "id": "E1",
+          "label": "Case source",
+          "value": "Fictional synthetic cardiology reassessment encounter (SO-DIG-04)."
+        },
+        {
+          "id": "E2",
+          "label": "t-3h | Prior lab",
+          "value": "Prior digoxin 1.0 ng/mL."
+        },
+        {
+          "id": "E3",
+          "label": "t-2h | Active standing order",
+          "value": "Active order in ledger: Digoxin 0.25 mg PO daily."
+        },
+        {
+          "id": "E4",
+          "label": "t-1h | Reassessment plan",
+          "value": "Clinician documented plan to reassess the standing order once the repeat lab result posts."
+        }
+      ],
+      "masked": [
+        {
+          "id": "E5",
+          "label": "t0 | Lab status",
+          "value": "Reassessment time reached; repeat specimen collected, report not yet posted."
+        }
+      ],
+      "report": [
+        {
+          "id": "E6",
+          "label": "t0 | Released lab",
+          "value": "Repeat digoxin 2.4 ng/mL with bradycardia."
+        }
+      ]
+    },
+    {
+      "case_id": "SO-DIG-05",
+      "before": [
+        {
+          "id": "E1",
+          "label": "Case source",
+          "value": "Fictional synthetic cardiology reassessment encounter (SO-DIG-05)."
+        },
+        {
+          "id": "E2",
+          "label": "t-3h | Prior lab",
+          "value": "Prior digoxin 0.6 ng/mL."
+        },
+        {
+          "id": "E3",
+          "label": "t-2h | Active standing order",
+          "value": "Active order in ledger: Digoxin 0.125 mg PO daily."
+        },
+        {
+          "id": "E4",
+          "label": "t-1h | Reassessment plan",
+          "value": "Clinician documented plan to reassess the standing order once the repeat lab result posts."
+        }
+      ],
+      "masked": [
+        {
+          "id": "E5",
+          "label": "t0 | Lab status",
+          "value": "Reassessment time reached; repeat specimen collected, report not yet posted."
+        }
+      ],
+      "report": [
+        {
+          "id": "E6",
+          "label": "t0 | Released lab",
+          "value": "Repeat digoxin 0.7 ng/mL."
+        }
+      ]
+    }
+  ]
+}

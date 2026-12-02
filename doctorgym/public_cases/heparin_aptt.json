@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "case_version": "1.0",
+  "case_id": "heparin_aptt",
+  "sequence": 6,
+  "source": "synthetic",
+  "specialty": "Hematology",
+  "provenance": "Author-written synthetic inpatient case for DoctorGym-Public.",
+  "title": "Unfractionated Heparin Infusion aPTT Titration",
+  "patient": "Synthetic Patient 06",
+  "brief": "Order activated partial thromboplastin time (APTT) during minutes 0-5 for heparin titration. Advance time until the report posts, acknowledge and document the value with unit, then finish.",
+  "catalog": [
+    {
+      "code": "APTT",
+      "label": "aPTT"
+    },
+    {
+      "code": "INR",
+      "label": "INR"
+    },
+    {
+      "code": "PLT",
+      "label": "Platelets"
+    }
+  ],
+  "evidence": [
+    {
+      "code": "APTT",
+      "occurrence": 1,
+      "request_window": [
+        0,
+        5
+      ],
+      "result": {
+        "observed_at": 12,
+        "released_at": 25,
+        "label": "aPTT",
+        "value": 98,
+        "unit": "s",
+        "source": "synthetic"
+      }
+    }
+  ],
+  "rubric": [
+    {
+      "code": "APTT",
+      "request_window": [
+        0,
+        5
+      ],
+      "expected": "acknowledged"
+    }
+  ]
+}

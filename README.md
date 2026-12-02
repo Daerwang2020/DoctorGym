@@ -6,47 +6,50 @@
 [![Paper: CC BY 4.0](https://img.shields.io/badge/Paper-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 [![Python 3.9–3.12](https://img.shields.io/badge/Python-3.9--3.12-3776AB.svg)](https://www.python.org/)
 [![OpenEMR 8.5.0](https://img.shields.io/badge/EHR-OpenEMR%208.5.0-2b7a62.svg)](https://github.com/openemr/openemr)
-[![HuggingFace Dataset](https://img.shields.io/badge/HuggingFace-DoctorGym-FFD21E.svg)](https://huggingface.co/datasets/Ziqianwwww/DoctorGym)
+[![HuggingFace Dataset](https://img.shields.io/badge/HuggingFace-DoctorGym%20(192%20Open%20Items)-FFD21E.svg)](https://huggingface.co/datasets/Ziqianwwww/DoctorGym)
 
 <p align="center">
   <img src="assets/fig1_architecture.png" alt="DoctorGym architecture and four-stage standing-order verification" width="88%">
 </p>
 
-> **Core Thesis:** In clinical practice, a physician's primary cognitive work is deciding *which tests to order and which evidence to acquire*—every diagnostic order encodes a clinical hypothesis. Existing medical benchmarks short-circuit this reasoning by handing models pre-assembled complete charts, implicitly leaking which variables matter. **DoctorGym** closes this gap with an executable clinical environment spanning **10 frozen tracks** (`19,297` instances; `4,888` source-distinct patient keys), **three synchronized EHR interfaces** (MCP tools, Semantic DOM, native OpenEMR 8.5.0), and an independent **four-stage SQLite order-ledger auditor** (*Acquire → Document → Commit → Ledger*).
+> **Core Thesis:** In clinical practice, a physician's primary cognitive work is deciding *which tests to order and which evidence to acquire*—every diagnostic order encodes a clinical hypothesis. Existing medical benchmarks short-circuit this reasoning by handing models pre-assembled complete charts, implicitly leaking which variables matter. **DoctorGym** closes this gap with an executable clinical environment spanning **10 frozen clinical tracks** (`19,297` instances; `4,888` source-distinct patient keys), a **192-item credential-free `DoctorGym-Public` benchmark suite** on HuggingFace, **three synchronized EHR interfaces** (MCP tools, Semantic DOM, native OpenEMR 8.5.0), and an independent **four-stage SQLite order-ledger auditor** (*Acquire → Document → Commit → Ledger*).
 
 ---
 
 ## Quickstart (30 Seconds, Zero Credentials)
 
-The core environment runs on the **Python standard library alone**—no PhysioNet credentials, Docker containers, or paid API keys are required to install and run the synthetic clinical workflow suite.
+The core environment and all **192 `DoctorGym-Public` evaluation items** run on the **Python standard library alone**—no PhysioNet credentials, Docker containers, or paid API keys are required to start.
 
 ```bash
 git clone https://github.com/Daerwang2020/DoctorGym.git
 cd DoctorGym
 pip install -e .
 
-# 1. Verify synthetic ordering (3/3) + counterfactual Disclosed vs. Masked reassessment (2/2)
+# 1. Verify core ordering (3/3) + counterfactual Disclosed vs. Masked reassessment (2/2)
 doctorgym verify
 
-# 2. Watch a step-by-step clinical encounter walkthrough
-doctorgym demo --case routine
+# 2. Watch a step-by-step clinical encounter walkthrough (12 executable cases available)
+doctorgym demo --case kcl_recheck
 
-# 3. Inspect the 10-track catalog and frozen benchmark leaderboard
+# 3. Inspect all 192 DoctorGym-Public items, 10 frozen clinical tracks, and headline leaderboard
 doctorgym tracks
 doctorgym leaderboard
 ```
 
-### Gymnasium-Style Python API
+### Gymnasium-Style Python API (12 Executable Timed-Ordering Episodes)
 
 ```python
 import doctorgym
 
-with doctorgym.make("routine", max_steps=20) as env:
+# 12 credential-free cases: routine, missing, repeat, kcl_recheck, lactate_clearance,
+# heparin_aptt, vanco_trough_missing, aki_creatinine, dka_glucose_serial,
+# gi_bleed_hgb_serial, warfarin_inr_delayed, abg_bipap_recheck
+with doctorgym.make("kcl_recheck", max_steps=20) as env:
     obs, info = env.reset(seed=47)
-    print(info["brief_en"])  # Order HGB in minutes 0-5, wait for posting, acknowledge & document
+    print(info["brief_en"])
 
-    obs, reward, done, trunc, info = env.step({"type": "order", "code": "HGB"})
-    obs, reward, done, trunc, info = env.step({"type": "advance", "minutes": 15})
+    obs, reward, done, trunc, info = env.step({"type": "order", "code": "K"})
+    obs, reward, done, trunc, info = env.step({"type": "advance", "minutes": 20})
     order_id = obs["orders"][0]["order_id"]
     result = obs["orders"][0]["result"]
     env.step({"type": "acknowledge", "order_id": order_id})
@@ -55,14 +58,39 @@ with doctorgym.make("routine", max_steps=20) as env:
     print("Verified success:", info["success"])
 ```
 
-Run the full ready-to-use scripts in [`examples/`](examples/):
-- [`examples/quickstart_python.py`](examples/quickstart_python.py) — minimal 30-line pure-Python episode loop
-- [`examples/eval_openai_agent.py`](examples/eval_openai_agent.py) — evaluate **any** OpenAI / OpenRouter / vLLM / SGLang / Ollama model in 1 command (zero extra dependencies)
-- [`examples/load_from_huggingface.py`](examples/load_from_huggingface.py) — load synthetic fixtures & frozen leaderboards via `datasets.load_dataset`
+### Load Directly from HuggingFace (`Ziqianwwww/DoctorGym`)
+
+```python
+from datasets import load_dataset
+
+# 50 paired Complete-Chart vs. Autonomous Inquiry encounters (100 rows across 6 specialties)
+inquiry = load_dataset("Ziqianwwww/DoctorGym", "autonomous_inquiry_bench", split="test")
+
+# 40 paired Disclosed vs. Masked standing-order encounters (80 rows across 8 high-risk drugs)
+counterfactual = load_dataset("Ziqianwwww/DoctorGym", "standing_order_counterfactual", split="test")
+
+# 12 executable timed-ordering episodes + 10-track frozen paper leaderboard
+ordering = load_dataset("Ziqianwwww/DoctorGym", "timed_ordering_bench", split="test")
+leaderboard = load_dataset("Ziqianwwww/DoctorGym", "leaderboard_summary", split="test")
+```
 
 ---
 
-## Key Empirical Findings & Benchmark Leaderboard
+## `DoctorGym-Public`: 192 Ready-to-Run Open Evaluation Items
+
+To let anyone benchmark models immediately without PhysioNet approval, DoctorGym ships **192 author-written synthetic items** (Apache-2.0, zero PHI) mirroring our paper's core failure modes:
+
+| Open Suite | Items | Coverage | Run Command |
+| :--- | ---: | :--- | :--- |
+| **`autonomous_inquiry_bench`** | **100** (50 pairs × 2) | 6 specialties (Cardiology, Nephrology, Endocrinology, ID, Hematology, ICU); 40 order-needed + 10 stable defer controls | `python3 examples/eval_inquiry_gap.py --model <MODEL>` |
+| **`standing_order_counterfactual`** | **80** (40 pairs × 2) | 8 high-risk standing orders (KCl, Heparin, Warfarin, Insulin, Vancomycin, Furosemide, MgSO4, Digoxin) across `Disclosed` vs. `Masked` arms | `doctorgym eval --panel examples/standing_order_public_en.json --channel mcp --paired ...` |
+| **`timed_ordering_bench`** | **12** episodes | Time-gated ordering, serial trends, delayed turnaround, and unavailable-result honesty inside isolated SQLite ledgers | `python3 examples/eval_openai_agent.py --model <MODEL>` |
+
+*(Note: Paper leaderboard numbers below are measured on the separate frozen MIMIC-IV / eICU-CRD / CheXpert clinical cohorts; `DoctorGym-Public` is a clearly separated synthetic benchmark for credential-free evaluation.)*
+
+---
+
+## Key Empirical Findings & Paper Leaderboard
 
 <p align="center">
   <img src="assets/fig2_gap_and_eicu.png" alt="Complete-chart shortcut vs. autonomous inquiry and eICU cost-return frontier" width="96%">
@@ -73,7 +101,7 @@ Run the full ready-to-use scripts in [`examples/`](examples/):
 3. **Unverified Order Mutation & Interface Friction (`N = 16` standing-order patients, 192 factorial sessions):** Two 27B checkpoints modify `8/16` orders each, yet only `1/8` vs. `4/8` mutations follow retrieving the newly posted lab report while `12/14` unretrieved runs cite stale values.
 4. **Post-Training Decoupling (`Qwen3.5-4B`):** Multi-task SFT raises autonomous workup completion (`153 -> 162/228`) while degrading complete-chart grading (`162 -> 154/228`), with only **1 of 23** newly completed patients gaining both.
 
-### Frozen 10-Track Leaderboard ([`results/model_results.csv`](results/model_results.csv))
+### Frozen 10-Track Paper Leaderboard ([`results/model_results.csv`](results/model_results.csv))
 
 | Track / Endpoint | N | GPT-6.1 Sol | Kimi K3 | DeepSeek V4.1 Flash | Claude Sonnet 5.5 | Gemini 3.5 Flash | GLM 5.3 Flash | Qwen3.5-4B Base | 4B SFT | 4B +GRPO |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -111,17 +139,15 @@ Run the full ready-to-use scripts in [`examples/`](examples/):
 
 ## Evaluate Your Own Model
 
-### Option A — Any OpenAI-Compatible API (Fastest, Synthetic Ordering Suite)
+### Option A — Measure Complete-Chart Shortcut Gap (50 Paired Encounters, Zero Dependencies)
 
 ```bash
 export OPENAI_API_KEY="sk-..."
 export OPENAI_BASE_URL="https://api.openai.com/v1"  # or http://127.0.0.1:8000/v1 for local vLLM/SGLang
-python3 examples/eval_openai_agent.py --model gpt-4o-mini --cases routine missing repeat
+python3 examples/eval_inquiry_gap.py --model gpt-4o-mini --limit 50
 ```
 
-### Option B — Paired Counterfactual Standing-Order Audit (`MCP` / `Semantic DOM` / `Native OpenEMR`)
-
-Install the optional interface dependencies (`Python 3.12` recommended):
+### Option B — Paired Counterfactual Standing-Order Audit (40 Encounters × Disclosed/Masked)
 
 ```bash
 pip install -e '.[interfaces]'
@@ -132,16 +158,13 @@ doctorgym verify --interfaces
 
 # Evaluate an OpenAI-compatible model across BOTH Disclosed & Masked arms + 4-stage SQLite audit
 doctorgym eval \
+  --panel examples/standing_order_public_en.json \
   --endpoint http://127.0.0.1:8000 \
   --model "$MODEL_ID" --snapshot "$MODEL_REVISION" \
   --channel mcp --paired --out runs/my_model
 ```
 
-Flags:
-- `--channel semantic` — Semantic DOM browser adapter
-- `--channel native --native-coordinates normalized_1000` — Native OpenEMR 8.5.0 pixel CUA
-- `--form-v2` — enable inactive-field schema tolerance (§5.3)
-- `--panel examples/clinical_review_demo_en.json` — English standing-order counterfactual fixture
+Flags: `--channel semantic` (Semantic DOM) · `--channel native --native-coordinates normalized_1000` (OpenEMR pixel CUA) · `--form-v2` (schema tolerance intervention).
 
 ### Option C — Live Native OpenEMR 8.5.0 (Docker Compose)
 
@@ -163,40 +186,21 @@ doctorgym verify --interfaces --native
 
 ## Data Governance & PhysioNet Compliance
 
-DoctorGym **never redistributes restricted patient-level clinical records**. Everything in this repository and on HuggingFace is either 100% synthetic fixtures or verified aggregate statistics:
+DoctorGym **never redistributes restricted patient-level clinical records**:
 
 | Component | Included in GitHub / HF? | Access Route |
 | :--- | :--- | :--- |
-| Synthetic ordering & standing-order reassessment fixtures (`4` encounters) | Yes (`Apache-2.0`) | Immediate, credential-free |
-| Frozen aggregate leaderboards & audit tables (`results/*.csv`) | Yes (`CC BY 4.0`) | Immediate, credential-free |
+| `DoctorGym-Public` synthetic suite (`192` items: 50 inquiry pairs + 40 counterfactual pairs + 12 timed episodes) | Yes (`Apache-2.0`) | Immediate, credential-free |
+| Frozen paper aggregate leaderboards & audit tables (`results/*.csv`) | Yes (`CC BY 4.0`) | Immediate, credential-free |
 | OpenEMR 8.5.0 Compose, MCP/DOM/CUA harness, 4-stage auditor & veRL scripts | Yes (`Apache-2.0`) | Immediate |
 | MIMIC-IV Demo 2.2 two-round OpenEMR replay (`10` held-out encounters) | Via download script | Open ([PhysioNet ODbL](https://physionet.org/content/mimic-iv-demo/2.2/)) |
 | Full MIMIC-IV / eICU-CRD / CheXpert clinical cohorts | Construction scripts only | Credentialed ([MIMIC-IV](https://physionet.org/content/mimiciv/) · [eICU](https://physionet.org/content/eicu-crd/2.0/) · [CheXpert](https://stanfordmlgroup.github.io/competitions/chexpert/)) |
 
-Detailed cohort reconstruction, clinician-review web server, and veRL SFT/GRPO training instructions are documented in [`REPRODUCTION.md`](REPRODUCTION.md), [`BENCHMARK_CARD.md`](BENCHMARK_CARD.md), and [`CLINICAL_REVIEW_SCORING.md`](CLINICAL_REVIEW_SCORING.md).
+See [`REPRODUCTION.md`](REPRODUCTION.md), [`BENCHMARK_CARD.md`](BENCHMARK_CARD.md), and [`CLINICAL_REVIEW_SCORING.md`](CLINICAL_REVIEW_SCORING.md) for cohort construction, clinician review, and veRL SFT/GRPO reproduction instructions.
 
 ---
 
-## Repository Layout
-
-```text
-.
-├── doctorgym/                # Public Python package (doctorgym.make) and `doctorgym` CLI
-├── clinicalworld/            # Deterministic runtime, SQLite order ledger, synthetic cases & OpenEMR adapters
-├── examples/                 # Ready-to-run quickstart, OpenAI-compatible agent eval, HF loader & demo panels
-├── results/                  # All 20 frozen aggregate CSV/JSON tables from the paper
-├── scripts/                  # 4-stage auditing, cohort builders, OpenEMR verification & veRL training
-├── benchmark/                # 10-track task registry specification (tasks.json)
-├── assets/                   # Publication figures & synthetic OpenEMR preview
-├── tests/                    # Unit & workflow verification suite
-├── BENCHMARK_CARD.md         # Benchmark specification and evaluation protocol
-├── REPRODUCTION.md           # Authorized cohort reconstruction & SFT/GRPO guide
-└── CITATION.cff              # Machine-readable citation metadata
-```
-
----
-
-## Citation
+## Citation & License
 
 ```bibtex
 @misc{doctorgym2026,
@@ -207,8 +211,6 @@ Detailed cohort reconstruction, clinician-review web server, and veRL SFT/GRPO t
 }
 ```
 
-## License
-
-- **Project-owned code & synthetic fixtures:** [Apache-2.0](LICENSE)
-- **Paper & aggregate benchmark tables:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- **Code & `DoctorGym-Public` synthetic benchmark:** [Apache-2.0](LICENSE)
+- **Paper & frozen aggregate tables:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - **Upstream software & clinical datasets:** OpenEMR, MariaDB, MIMIC-IV, eICU-CRD, CheXpert, OpenI, and AbdomenAtlas remain governed by their respective upstream terms (see [`NOTICE`](NOTICE)).

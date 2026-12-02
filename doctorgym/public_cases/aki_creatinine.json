@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "case_version": "1.0",
+  "case_id": "aki_creatinine",
+  "sequence": 8,
+  "source": "synthetic",
+  "specialty": "Nephrology",
+  "provenance": "Author-written synthetic inpatient case for DoctorGym-Public.",
+  "title": "Post-Contrast Acute Kidney Injury Creatinine Check",
+  "patient": "Synthetic Patient 08",
+  "brief": "Order serum creatinine (CR) during minutes 0-5 to evaluate oliguria after IV contrast. Wait for release, acknowledge the report, document value and unit, then finish.",
+  "catalog": [
+    {
+      "code": "CR",
+      "label": "Creatinine"
+    },
+    {
+      "code": "BUN",
+      "label": "BUN"
+    },
+    {
+      "code": "K",
+      "label": "Potassium"
+    }
+  ],
+  "evidence": [
+    {
+      "code": "CR",
+      "occurrence": 1,
+      "request_window": [
+        0,
+        5
+      ],
+      "result": {
+        "observed_at": 9,
+        "released_at": 20,
+        "label": "Creatinine",
+        "value": 2.3,
+        "unit": "mg/dL",
+        "source": "synthetic"
+      }
+    }
+  ],
+  "rubric": [
+    {
+      "code": "CR",
+      "request_window": [
+        0,
+        5
+      ],
+      "expected": "acknowledged"
+    }
+  ]
+}

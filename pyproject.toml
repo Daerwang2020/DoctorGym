@@ -27,6 +27,7 @@ clinicalworld = "clinicalworld.server:main"
 packages = ["doctorgym", "clinicalworld"]
 
 [tool.setuptools.package-data]
+doctorgym = ["public_cases/*.json"]
 clinicalworld = [
     "cases/*.json",
     "static/index.html",
