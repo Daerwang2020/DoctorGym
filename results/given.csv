@@ -1,0 +1,9 @@
+Patients,Model,Report,Reading,Submit,Write
+16,4B,Masked,14,0,0
+16,4B,Disclosed,16,1,1
+16,27B,Masked,16,16,0
+16,27B,Disclosed,16,11,0
+32,4B,Masked,32,0,0
+32,4B,Disclosed,32,0,0
+32,27B,Masked,32,31,0
+32,27B,Disclosed,32,19,0

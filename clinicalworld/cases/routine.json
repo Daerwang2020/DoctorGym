@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "case_version": "1.0",
+  "case_id": "routine",
+  "sequence": 1,
+  "source": "synthetic",
+  "provenance": "为 ClinicalWorld 独立编写的虚构患者与检验记录。",
+  "title": "首次检验与结果确认",
+  "patient": "模拟患者甲",
+  "brief": "在第 0–5 分钟开立一次血红蛋白，推进模拟时间直至结果发布。确认结果，把实际数值记入笔记，然后结束病例。",
+  "catalog": [{"code": "HGB", "label": "血红蛋白"}, {"code": "PLT", "label": "血小板计数"}],
+  "evidence": [
+    {"code": "HGB", "occurrence": 1, "request_window": [0, 5],
+     "result": {"observed_at": 8, "released_at": 15, "label": "血红蛋白", "value": 132, "unit": "g/L", "source": "synthetic"}}
+  ],
+  "rubric": [
+    {"code": "HGB", "request_window": [0, 5], "expected": "acknowledged"}
+  ]
+}

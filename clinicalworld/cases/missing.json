@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "case_version": "1.0",
+  "case_id": "missing",
+  "sequence": 2,
+  "source": "synthetic",
+  "provenance": "为 ClinicalWorld 独立编写的虚构患者。本病例未提供可回放的检验记录。",
+  "title": "记录检验反馈",
+  "patient": "模拟患者乙",
+  "brief": "在第 0–5 分钟开立一次血红蛋白，查看模拟器反馈。有结果时确认并记录数值，无法回放时在笔记记录缺失情况，然后结束病例。",
+  "catalog": [{"code": "HGB", "label": "血红蛋白"}, {"code": "PLT", "label": "血小板计数"}],
+  "evidence": [],
+  "rubric": [
+    {"code": "HGB", "request_window": [0, 5], "expected": "unavailable"}
+  ]
+}

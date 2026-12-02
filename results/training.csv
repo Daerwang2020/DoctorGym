@@ -1,0 +1,11 @@
+Endpoint,N,Base,SFT,SFT + GRPO
+Pilot joint grade,12,8,8,8
+Fixed evidence joint grade,228,162,154,152
+Autonomous workup,228,153,162,161
+eICU net return,300,0.6901,0.6888,0.6898
+24-hour ICU composite,100,0.3458,0.3740,0.3564
+Five-pathology macro F1,234,0.7289,0.7104,0.7058
+Edema macro F1,234,0.6563,0.7077,0.7077
+Potassium direction macro F1,335,0.1752,0.1949,0.1968
+Recheck AUROC,2303,0.5054,0.5073,0.5056
+Native two-round completion,10,0,0,0

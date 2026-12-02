@@ -1,0 +1,48 @@
+{
+  "version": "v0.1.0",
+  "title": "DoctorGym: Beyond Complete-Chart Shortcuts—Benchmarking Clinical Agents from Autonomous Diagnostic Inquiry to Verified Order Execution",
+  "source": "author-written fictional cases and verified aggregate benchmark tables",
+  "documentation_language": "en",
+  "fixture_language": "zh+en",
+  "tracks": [
+    {
+      "id": "synthetic-ordering",
+      "cases": 3,
+      "case_ids": [
+        "routine",
+        "missing",
+        "repeat"
+      ],
+      "runner": "python3 -m clinicalworld.benchmark",
+      "max_actions": 20,
+      "score": "episode success according to timely orders, result handling and documentation"
+    },
+    {
+      "id": "synthetic-reassessment",
+      "cases": 1,
+      "case_ids": [
+        "DEMO-01"
+      ],
+      "runner": "python3 scripts/verify_public_preview.py --interfaces",
+      "modes": [
+        "fixed evidence pair",
+        "paired report disclosure in semantic GUI and MCP",
+        "MCP from before report release",
+        "optional native OpenEMR 8.5.0"
+      ],
+      "score": "four-stage SQLite audit: Acquire, Document, Commit, and Ledger"
+    }
+  ],
+  "frozen_benchmark_registry": {
+    "tracks": 10,
+    "component_instances": 19297,
+    "source_distinct_patient_keys": 4888,
+    "frontier_models_evaluated": 6,
+    "posttraining_checkpoints_evaluated": 3
+  },
+  "clinical_data_in_bundle": false,
+  "clinician_ratings_in_bundle": false,
+  "file_integrity": "SHA256SUMS.txt",
+  "code_license": "Apache-2.0",
+  "manuscript_and_aggregates_license": "CC-BY-4.0"
+}

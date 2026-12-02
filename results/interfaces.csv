@@ -1,0 +1,7 @@
+Model,Entry,Report,Read,Sign,Submit,Write,Close,Masked submit,Masked write
+4B,MCP,13,13,16,2,1,1,1,0
+4B,Semantic,16,16,16,4,1,4,2,0
+4B,Native,0,0,0,0,0,0,0,0
+27B,MCP,14,14,16,16,4,11,16,4
+27B,Semantic,7,7,16,16,4,5,13,2
+27B,Native,0,0,0,0,0,0,0,0

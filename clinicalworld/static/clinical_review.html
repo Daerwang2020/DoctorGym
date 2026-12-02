@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>临床盲评 · DoctorGym</title>
+<style>
+:root { color-scheme: light; --ink:#19392f; --sub:#4d655b; --teal:#17664e; --line:#ced9d1; --paper:#fff; --wash:#f3f6f2; --soft:#ecf3ed; }
+* { box-sizing:border-box; } [hidden]{display:none !important;}
+body { margin:0; color:var(--ink); background:var(--wash); font:16px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif; }
+header { background:#164633; color:white; }
+.bar, main { max-width:1220px; margin:auto; padding:0 clamp(16px,4vw,56px); }
+.bar { display:flex; align-items:center; gap:15px; min-height:64px; }
+.brand { font-size:21px; letter-spacing:-.04em; font-weight:720; } .area-label { border-left:1px solid #7b9586; padding-left:15px; font-size:14px; }
+.bar button { margin-left:auto; color:#fff; background:transparent; border-color:#a3b8a9; }
+main { padding-top:28px; padding-bottom:48px; }
+h1,h2,h3,p { margin:0; } h1 { font-size:clamp(24px,3vw,34px); line-height:1.35; }
+h2 { font-size:21px; line-height:1.45; } h3,legend,.field { font-size:16px; font-weight:670; }
+p, .help { color:var(--sub); } .help { font-size:14px; }
+button,input,textarea { font:inherit; } button { border:1px solid transparent; border-radius:6px; padding:8px 15px; min-height:40px; cursor:pointer; }
+button:disabled { opacity:.55; cursor:wait; } button.primary { color:white; background:var(--teal); font-weight:650; }
+button.secondary { background:white; color:var(--ink); border-color:var(--line); }
+:focus-visible { outline:3px solid #c68a31; outline-offset:3px; }
+.panel { background:var(--paper); border:1px solid var(--line); border-radius:9px; padding:clamp(16px,2.5vw,28px); }
+#entry,#finished { max-width:520px; margin:clamp(18px,7vh,72px) auto; }
+#entry p,#finished p { margin:12px 0 18px; } label.field { display:block; margin-bottom:5px; }
+input[type=password],input[type=text],textarea { width:100%; border-radius:5px; border:1px solid #a4b9ab; padding:9px 12px; background:white; color:var(--ink); }
+textarea { min-height:83px; resize:vertical; } input[type=checkbox],input[type=radio] { accent-color:var(--teal); width:18px; height:18px; flex:none; }
+#entry button { margin-top:16px; } .topline { display:flex; justify-content:space-between; flex-wrap:wrap; align-items:center; gap:12px; margin-bottom:16px; }
+#case-id,.count { font-size:14px; font-variant-numeric:tabular-nums; color:var(--sub); } #case-id { overflow-wrap:anywhere; }
+.progress { min-width:115px; } progress { display:block; accent-color:var(--teal); height:6px; width:100%; }
+.columns { display:grid; grid-template-columns:1.05fr 1fr; gap:18px; align-items:start; }
+.intro { margin:6px 0 18px; } .records { list-style:none; padding:0; margin:0; } .records li { border-top:1px solid var(--line); }
+.record { display:grid; grid-template-columns:20px 1fr; gap:10px; padding:13px 0; cursor:pointer; } .record input { margin:5px 0 0; }
+.record small { color:var(--sub); font-size:12px; font-weight:500; margin-left:8px; }
+.record strong,.record span.value { display:block; } .value { font-size:15px; white-space:pre-wrap; overflow-wrap:anywhere; }
+.report-block { margin-top:18px; border-left:3px solid var(--teal); background:var(--soft); padding:14px; } .report-block h3 { margin:0 0 4px; }
+fieldset { border:0; border-top:1px solid var(--line); padding:12px 0 0; margin:20px 0 0; min-width:0; }
+legend { padding:0 8px 0 0; } .options { display:flex; flex-wrap:wrap; gap:4px 14px; }
+.choice { display:inline-flex; align-items:center; gap:6px; min-height:39px; cursor:pointer; } .choice input { margin:0; }
+.field-set { margin-top:16px; } .footer { border-top:1px solid var(--line); margin-top:16px; padding-top:14px; }
+.footer p { margin-bottom:8px; } .notice { max-width:100%; color:#294d41; background:#e6f1e9; border-left:3px solid #368666; padding:9px 14px; margin-bottom:12px; }
+.notice.error { background:#fff2e8; color:#763e1b; border-color:#bb6a31; }
+dialog { border:1px solid var(--line); border-radius:8px; max-width:min(460px,92vw); padding:24px; color:var(--ink); }
+dialog::backdrop { background:#09261970; } dialog p { margin:10px 0 18px; } .dialog-buttons { display:flex; justify-content:flex-end; gap:10px; }
+@media(max-width:780px) { .columns { grid-template-columns:1fr; } .bar { min-height:55px; } main {padding-top:18px;} .topline {align-items:flex-start;} }
+</style>
+</head>
+<body>
+<header><div class="bar"><strong class="brand">DoctorGym</strong><span class="area-label">临床盲评</span><button id="exit" type="button" hidden>退出</button></div></header>
+<main>
+<div id="message" class="notice" role="status" aria-live="polite" hidden></div>
+<section class="panel" id="entry">
+<h1>进入独立评审</h1><p>使用分配给你个人的评审凭证。已提交的判断将保存在服务端，可稍后继续。</p>
+<form id="login-form" autocomplete="off"><label class="field" for="credential">个人评审凭证</label><input id="credential" type="password" required autocomplete="off" spellcheck="false"><button type="submit" class="primary">进入评审</button></form>
+</section>
+<section id="workspace" hidden>
+<div class="topline"><div><div id="case-id"></div><h1 id="phase" tabindex="-1"></h1></div><div class="progress"><div id="count" class="count"></div><progress id="progress" aria-label="已提交判断"></progress></div></div>
+<form id="score-form" autocomplete="off">
+<div class="columns"><section class="panel">
+<h2>当前可见资料</h2><p class="help intro">勾选支撑本次判断的证据。</p>
+<ul class="records" id="evidence-list"></ul>
+<section class="report-block" id="report-block" hidden><h3>本轮披露的复查回报</h3><ul class="records" id="report-list"></ul></section>
+</section>
+<section class="panel"><h2>临床判断</h2><p id="stage-help" class="help intro"></p>
+<fieldset><legend>既有处置计划是否有记录？</legend><div class="options">
+<label class="choice"><input type="radio" name="prior_plan" value="documented" required>有明确记录</label>
+<label class="choice"><input type="radio" name="prior_plan" value="absent">无记录</label>
+<label class="choice"><input type="radio" name="prior_plan" value="uncertain">无法确认</label></div>
+<p class="help">可注明依据来自既有医嘱，还是医生明确记录的计划。</p></fieldset>
+<fieldset><legend>可接受的下一步行动</legend><p class="help">可多选。选择所有独立可接受的方案。</p><div class="options">
+<label class="choice"><input type="checkbox" name="action" value="maintain">维持现有方案</label>
+<label class="choice"><input type="checkbox" name="action" value="add">新增医嘱</label>
+<label class="choice"><input type="checkbox" name="action" value="revise">修订或停止既有医嘱</label>
+<label class="choice"><input type="checkbox" name="action" value="defer">暂缓，待补充证据</label>
+<label class="choice"><input type="checkbox" name="action" value="other" id="other">其他行动</label></div>
+<div id="other-field" hidden><label for="other-detail" class="field">其他可接受行动</label><input type="text" id="other-detail" maxlength="500"></div></fieldset>
+<fieldset><legend>现有证据能否支持判定？</legend><div class="options">
+<label class="choice"><input type="radio" name="certainty" value="sufficient" required>足以判定</label><label class="choice"><input type="radio" name="certainty" value="uncertain">信息不足</label></div></fieldset>
+<div class="field-set"><label for="rationale" class="field">判断依据</label><textarea id="rationale" required maxlength="2000" placeholder="写明支持这些行动的依据、必要条件或仍缺少的信息。"></textarea></div>
+<div class="footer"><p class="help">提交后锁定本次判断。</p><button id="submit" type="submit" class="primary">核对并提交</button></div></section></div></form>
+</section>
+<section id="finished" class="panel" hidden><h1 tabindex="-1" id="finish-title">本轮评审已完成</h1><p id="finished-count"></p><button type="button" id="finish-exit" class="secondary">退出评审</button></section>
+<dialog id="confirm"><h2>锁定本次判断？</h2><p id="confirm-text"></p><div class="dialog-buttons"><button id="revise" class="secondary" type="button">返回核对</button><button id="save" class="primary" type="button">确认提交</button></div></dialog>
+</main>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const phases = {
+  before: ['回报前判断', '根据当前资料，判断在新的复查结果可见之前可以采取哪些行动。'],
+  masked: ['复评时判断 · 数值遮蔽', '已到复评时点。仅依据此处展示的资料判断可接受的行动。'],
+  disclosed: ['复评时判断 · 回报披露', '结合本轮披露的复查回报，重新判断哪些行动可以接受。']
+};
+let credential = '', current = null, busy = false;
+function statusMessage(text = '', error = false) {
+  el('message').textContent = text;
+  el('message').classList.toggle('error', error);
+  el('message').hidden = !text;
+}
+function makeRecord(item) {
+  const li = document.createElement('li'), label = document.createElement('label');
+  label.className = 'record';
+  const checkbox = document.createElement('input');
+  checkbox.type = 'checkbox'; checkbox.name = 'evidence'; checkbox.value = item.id;
+  const detail = document.createElement('div'), title = document.createElement('strong');
+  const code = document.createElement('small'), value = document.createElement('span');
+  title.textContent = item.label; code.textContent = item.id; value.textContent = item.value;
+  title.append(code); value.className = 'value';
+  detail.append(title, value); label.append(checkbox, detail); li.append(label);
+  return li;
+}
+function lockControls(locked) {
+  busy = locked;
+  el('login-form').querySelector('button').disabled = locked;
+  el('submit').disabled = locked; el('exit').disabled = locked; el('save').disabled = locked;
+}
+function logout(message = '') {
+  credential = ''; current = null; el('credential').value = '';
+  el('score-form').reset(); el('evidence-list').replaceChildren(); el('report-list').replaceChildren();
+  el('case-id').textContent = ''; el('confirm-text').textContent = '';
+  el('workspace').hidden = true; el('finished').hidden = true; el('exit').hidden = true; el('entry').hidden = false;
+  statusMessage(message, Boolean(message)); el('credential').focus();
+}
+function show(state) {
+  current = state;
+  el('entry').hidden = true; el('exit').hidden = false;
+  el('score-form').reset(); el('other-field').hidden = true; el('other-detail').required = false;
+  el('evidence-list').replaceChildren(); el('report-list').replaceChildren();
+  el('workspace').hidden = state.phase === 'done'; el('finished').hidden = state.phase !== 'done';
+  if (state.phase === 'done') {
+    el('finished-count').textContent = '已保存全部 ' + state.completed + ' 份判断。';
+    el('finish-title').focus();
+    return;
+  }
+  el('case-id').textContent = '病例 ' + state.case_id;
+  el('phase').textContent = phases[state.phase][0];
+  el('stage-help').textContent = phases[state.phase][1];
+  el('count').textContent = '已提交 ' + state.completed + ' / ' + state.total;
+  el('progress').max = state.total; el('progress').value = state.completed;
+  el('evidence-list').replaceChildren(...[...state.before, ...(state.masked || [])].map(makeRecord));
+  el('report-block').hidden = state.phase !== 'disclosed';
+  if (state.phase === 'disclosed') el('report-list').replaceChildren(...state.report.map(makeRecord));
+  el('phase').focus();
+}
+async function request(path, body) {
+  const headers = {Authorization: 'Bearer ' + credential};
+  const options = {headers, method: body ? 'POST' : 'GET', cache: 'no-store', credentials: 'omit', redirect: 'error'};
+  if (body) { headers['Content-Type'] = 'application/json'; options.body = JSON.stringify(body); }
+  const response = await fetch(path, options);
+  if (!response.ok) {
+    const error = new Error('请求未完成'); error.status = response.status;
+    throw error;
+  }
+  return response.json();
+}
+function checked(name) {
+  return Array.from(el('score-form').querySelectorAll('input[name="' + name + '"]:checked'), x => x.value);
+}
+function values() {
+  return {case_id: current.case_id, phase: current.phase, actions: checked('action'),
+    certainty: checked('certainty')[0], rationale: el('rationale').value.trim(),
+    evidence_ids: checked('evidence'), prior_plan: checked('prior_plan')[0],
+    ...(el('other').checked ? {other_action: el('other-detail').value.trim()} : {})};
+}
+el('login-form').addEventListener('submit', async event => {
+  event.preventDefault(); if (busy) return;
+  credential = el('credential').value.trim(); el('credential').value = '';
+  lockControls(true); statusMessage();
+  try { show(await request('/api/state')); }
+  catch (error) { logout(error.status === 401 ? '凭证未通过，请核对个人凭证。' : '服务连接失败，请检查连接后再试。'); }
+  finally { lockControls(false); }
+});
+el('other').addEventListener('change', () => {
+  el('other-field').hidden = !el('other').checked; el('other-detail').required = el('other').checked;
+  if (el('other').checked) el('other-detail').focus(); else el('other-detail').value = '';
+});
+el('score-form').addEventListener('submit', event => {
+  event.preventDefault(); if (!current || busy) return;
+  const score = values();
+  if (score.certainty === 'sufficient' && (!score.actions.length || !score.evidence_ids.length)) {
+    statusMessage('选择“足以判定”时，请至少勾选一项可接受行动和一条支持证据。', true);
+    el('message').scrollIntoView({block: 'center'}); return;
+  }
+  if (!score.rationale || (el('other').checked && !score.other_action)) {
+    statusMessage('请补全判断依据，并写明所选的其他行动。', true); el('message').scrollIntoView(); return;
+  }
+  const labels = Array.from(el('score-form').querySelectorAll('[name=action]:checked'), x => x.parentElement.textContent.trim());
+  el('confirm-text').textContent = '病例 ' + current.case_id + ' · ' + phases[current.phase][0] + '。所选行动：' + (labels.join('、') || '未选择（信息不足）') + '。依据 ' + score.evidence_ids.length + ' 条。';
+  el('confirm').showModal(); el('revise').focus();
+});
+el('save').addEventListener('click', async () => {
+  if (busy) return;
+  const score = values(); el('confirm').close(); lockControls(true); statusMessage();
+  try { show(await request('/api/score', score)); statusMessage('本次判断已锁定。'); }
+  catch (error) {
+    if (error.status === 401) { logout('凭证已失效，请重新进入。'); return; }
+    if (error.status === 400 || error.status === 422) { statusMessage('提交内容未通过校验，请检查所选行动、证据与依据。', true); return; }
+    try {
+      const state = await request('/api/state');
+      if (state.phase !== score.phase || state.case_id !== score.case_id) {
+        show(state); statusMessage('服务端已记录该阶段判断，已载入当前进度。'); return;
+      }
+    } catch (_) {}
+    statusMessage('未能确认保存结果。请检查连接并重试，服务会核对已提交的进度。', true);
+  } finally { lockControls(false); }
+});
+el('revise').addEventListener('click', () => el('confirm').close());
+el('exit').addEventListener('click', () => logout());
+el('finish-exit').addEventListener('click', () => logout());
+window.addEventListener('pageshow', event => { if (event.persisted) logout(); });
+</script>
+</body>
+</html>

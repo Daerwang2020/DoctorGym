@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="no-referrer">
+  <title>ClinicalWorld · OpenEMR 工作站</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <a id="skip-content" class="skip" href="#openemr">跳至主要内容</a>
+  <header class="topbar">
+    <div class="shell masthead">
+      <a class="brand" href="/" aria-label="ClinicalWorld 首页"><span class="brand-mark" aria-hidden="true"></span>ClinicalWorld</a>
+      <nav aria-label="工作台导航">
+        <a id="nav-emr" href="#openemr" aria-current="page">OpenEMR 工作站</a>
+        <a href="/consult">多模态会诊</a>
+        <a id="nav-training" href="#training">合成演练</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="shell" tabindex="-1">
+    <section id="openemr" class="emr-home" aria-labelledby="emr-title" tabindex="-1">
+      <h1 id="emr-title">OpenEMR 工作站</h1>
+      <div class="connection panel">
+        <div>
+          <h2>电子病历系统</h2>
+          <p id="emr-status" class="connection-status" role="status">正在读取实例配置…</p>
+          <p id="emr-address" class="instance-address" hidden></p>
+        </div>
+        <div>
+          <a id="emr-launch" class="launch" referrerpolicy="no-referrer" hidden>进入 OpenEMR <span aria-hidden="true">↗</span></a>
+          <button id="emr-retry" class="secondary" type="button" hidden>重新读取配置</button>
+        </div>
+      </div>
+      <section class="workflow" aria-labelledby="workflow-title">
+        <h2 id="workflow-title">登录后的查阅路径</h2>
+        <dl>
+          <div><dt lang="en">Finder</dt><dd id="finder-help">按姓名查找患者，选择匹配的病历。</dd></div>
+          <div><dt lang="en">Dashboard</dt><dd>查看该患者的过敏、健康问题和用药记录。</dd></div>
+          <div><dt lang="en">Visit History</dt><dd>按日期打开一次就诊，查阅当次记录的表单。</dd></div>
+          <div id="mimic-workflow" hidden><dt lang="en">MIMIC-IV</dt><dd>用回合病历号查找患者，或搜 <b>MimicStay</b> 查住院病例、<b>MimicReplay</b> 查单项检验。进入就诊，在 <b>Clinical Notes</b> 与 <b>Vitals</b> 查诊断背景、给药和体征，在 <b>Procedure Order</b> 对照采样与报告时间。开复查时在 <b>Clinical History</b> 填写选择依据，在 <b>SOAP → Plan</b> 写病程。多轮任务在同次就诊的 <b>SOAP - Reassessment</b> 保存第二轮病程和复评计划。</dd></div>
+        </dl>
+      </section>
+      <noscript><p class="notice">请启用 JavaScript 以读取 OpenEMR 实例地址。</p></noscript>
+    </section>
+    <section id="training" aria-labelledby="training-title" tabindex="-1" hidden>
+      <div class="workspace-title">
+        <h1 id="training-title">合成病例演练</h1>
+        <form id="case-form" class="case-picker">
+          <label for="case-picker">演练病例</label>
+          <div class="controls"><select id="case-picker" required disabled></select><button id="start-case" type="submit" class="secondary" disabled>开始新病例</button></div>
+        </form>
+      </div>
+      <nav class="training-nav" aria-label="病例演练导航"><a href="#overview">病例</a><a href="#results">检查结果</a><a href="#notes">记录</a></nav>
+      <div class="notice" id="notice" role="status" aria-live="polite">正在载入病例…</div>
+      <noscript><p class="notice">请启用 JavaScript 以加载病例和提交医嘱。</p></noscript>
+      <div class="workspace">
+        <div class="chart">
+          <section id="overview" class="panel summary">
+            <div class="overview-meta"><span class="tag">合成病例</span><span id="episode-status" class="status-line">尚未开始</span></div>
+            <h2 id="case-title">病例概览</h2>
+            <p class="patient-label">患者 <strong id="patient-name">—</strong></p>
+            <p id="case-brief" class="brief">开始病例后，可以查看任务并提交检查医嘱。</p>
+          </section>
+          <section id="results" class="panel">
+            <div class="panel-heading"><h2>检查与结果</h2><span class="count" id="order-count">0 项</span></div>
+            <div id="orders-list" class="record-list"></div>
+          </section>
+          <section id="notes" class="panel">
+            <div class="panel-heading"><h2>病例记录</h2><span class="count" id="note-count">0 条</span></div>
+            <div id="notes-list" class="record-list"></div>
+            <form id="note-form" class="note-form">
+              <label for="note-input">新增记录</label>
+              <textarea id="note-input" rows="3" maxlength="8000" placeholder="填写已确认的检查项目、数值和单位。复查请按顺序记录，缺失可写“无可用结果”。" disabled required></textarea>
+              <button id="save-note" class="secondary" type="submit" disabled>保存记录</button>
+            </form>
+          </section>
+        </div>
+        <aside class="tools" aria-label="病例操作">
+          <section class="panel time-panel">
+            <h2>模拟时钟</h2>
+            <div class="clock"><span id="minute">—</span><span class="clock-unit">分钟</span></div>
+            <form id="time-form" class="stack-form">
+              <label for="time-input">向前推进（分钟）</label>
+              <div class="controls"><input id="time-input" type="number" min="1" step="1" value="5" required disabled><button id="advance" class="primary" type="submit" disabled>推进时间</button></div>
+            </form>
+          </section>
+          <section class="panel">
+            <h2>开检查</h2>
+            <form id="order-form" class="stack-form">
+              <label for="order-code">检查项目</label>
+              <select id="order-code" disabled required></select>
+              <button id="order" class="primary" type="submit" disabled>提交医嘱</button>
+            </form>
+          </section>
+          <section class="panel">
+            <h2>本次演练</h2>
+            <p id="outcome" hidden></p>
+            <div class="run-actions"><button id="finish" class="secondary" disabled>结束演练</button><button id="reset" class="text-button" disabled>重置本病例</button></div>
+          </section>
+        </aside>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

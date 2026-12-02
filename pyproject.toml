@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "doctorgym"
+version = "0.1.0"
+description = "DoctorGym: Executable clinical benchmark from autonomous diagnostic inquiry to verified EHR order execution"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.9"
+dependencies = []
+
+[project.optional-dependencies]
+interfaces = ["mcp>=1.28,<2", "playwright>=1.44,<2"]
+rl = ["gymnasium>=1,<2"]
+openemr = ["playwright>=1.44,<2"]
+openemr-gym = ["gymnasium>=1,<2", "playwright>=1.44,<2", "Pillow>=10"]
+mimic-postgres = ["psycopg[binary]>=3.1,<4"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+doctorgym = "doctorgym.cli:main"
+clinicalworld = "clinicalworld.server:main"
+
+[tool.setuptools]
+packages = ["doctorgym", "clinicalworld"]
+
+[tool.setuptools.package-data]
+clinicalworld = [
+    "cases/*.json",
+    "static/index.html",
+    "static/styles.css",
+    "static/app.js",
+    "static/consult.html",
+    "static/consult.js",
+    "static/clinical_review.html",
+    "openemr_*.php",
+]

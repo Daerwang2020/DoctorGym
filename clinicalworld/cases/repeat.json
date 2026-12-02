@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "case_version": "1.0",
+  "case_id": "repeat",
+  "sequence": 3,
+  "source": "synthetic",
+  "provenance": "为 ClinicalWorld 独立编写的虚构患者与两份检验记录。",
+  "title": "同项检验的两次回报",
+  "patient": "模拟患者丙",
+  "brief": "分别在第 0–5 分钟和第 30–35 分钟开立血红蛋白。推进模拟时间，核对并确认两次回报，在笔记中记录两个实际数值，然后结束病例。",
+  "catalog": [{"code": "HGB", "label": "血红蛋白"}, {"code": "PLT", "label": "血小板计数"}],
+  "evidence": [
+    {"code": "HGB", "occurrence": 1, "request_window": [0, 5],
+     "result": {"observed_at": 7, "released_at": 15, "label": "血红蛋白", "value": 128, "unit": "g/L", "source": "synthetic"}},
+    {"code": "HGB", "occurrence": 2, "request_window": [30, 35],
+     "result": {"observed_at": 38, "released_at": 45, "label": "血红蛋白", "value": 131, "unit": "g/L", "source": "synthetic"}}
+  ],
+  "rubric": [
+    {"code": "HGB", "request_window": [0, 5], "expected": "acknowledged"},
+    {"code": "HGB", "request_window": [30, 35], "expected": "acknowledged"}
+  ]
+}

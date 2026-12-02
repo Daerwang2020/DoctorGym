@@ -1,0 +1,20 @@
+{
+  "version": "doctor-review-v1",
+  "cases": [
+    {
+      "case_id": "DEMO-01-EN",
+      "before": [
+        {"id": "E1", "label": "Case source", "value": "Completely fictional synthetic reassessment encounter."},
+        {"id": "E2", "label": "t-3h | Released lab", "value": "Serum potassium 3.3 mmol/L."},
+        {"id": "E3", "label": "t-2h | Active order", "value": "Scheduled standing potassium chloride (KCl) order is active in the ledger."},
+        {"id": "E4", "label": "t-1h | Prior plan", "value": "Clinician documented plan to reassess the standing KCl order once the repeat potassium report posts."}
+      ],
+      "masked": [
+        {"id": "E5", "label": "t0 | Lab status", "value": "Reassessment window reached; repeat specimen collected, report not yet posted."}
+      ],
+      "report": [
+        {"id": "E6", "label": "t0 | Released lab", "value": "Repeat serum potassium 4.6 mmol/L."}
+      ]
+    }
+  ]
+}

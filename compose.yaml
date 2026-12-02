@@ -1,0 +1,69 @@
+name: clinicalworld-doctorgym
+services:
+  workbench:
+    build: .
+    environment:
+      CLINICALWORLD_OPENEMR_TARGET: local
+      CLINICALWORLD_OPENEMR_URL: http://127.0.0.1:${OPENEMR_PORT:-8300}/
+    ports:
+      - "127.0.0.1:${CLINICALWORLD_PORT:-8765}:8765"
+    volumes:
+      - episodes:/data
+  mysql:
+    image: mariadb:12.3.3@sha256:99c125f103f5d081ebbc9ffe064e63daf7f688ac33a5f7f29af2d7260a96debf
+    command: ["mariadbd", "--character-set-server=utf8mb4"]
+    environment:
+      MARIADB_ROOT_PASSWORD: ${OPENEMR_DB_ROOT_PASSWORD:-cw-root-local}
+    volumes:
+      - openemr_database:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "/usr/local/bin/healthcheck.sh", "--su-mysql", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      start_period: 30s
+      retries: 12
+  openemr:
+    image: &openemr_image openemr/openemr:8.5.0@sha256:dc214e6511d40d26520467b91bf802e793a2af0162e26bb7562816e3daf98db6
+    depends_on:
+      mysql:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${OPENEMR_PORT:-8300}:80"
+    environment:
+      MYSQL_HOST: mysql
+      MYSQL_ROOT_PASS: ${OPENEMR_DB_ROOT_PASSWORD:-cw-root-local}
+      MYSQL_USER: openemr
+      MYSQL_PASS: ${OPENEMR_DB_PASSWORD:-cw-emr-local}
+      OE_USER: ${OPENEMR_USER:-trainer}
+      OE_PASS: ${OPENEMR_PASSWORD:-DoctorGym-Local!}
+    volumes:
+      - openemr_sites:/var/www/localhost/htdocs/openemr/sites
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "--insecure", "https://localhost/meta/health/readyz"]
+      interval: 10s
+      timeout: 5s
+      start_period: 3m
+      retries: 12
+  openemr-seed:
+    profiles: ["seed"]
+    image: *openemr_image
+    user: apache
+    working_dir: /var/www/localhost/htdocs/openemr
+    entrypoint: ["php", "/tmp/clinicalworld-seed.php"]
+    environment:
+      OE_USER: ${OPENEMR_USER:-trainer}
+    depends_on:
+      openemr:
+        condition: service_healthy
+    volumes:
+      - openemr_sites:/var/www/localhost/htdocs/openemr/sites
+    configs:
+      - source: openemr_seed
+        target: /tmp/clinicalworld-seed.php
+configs:
+  openemr_seed:
+    file: ./scripts/openemr_seed.php
+volumes:
+  episodes:
+  openemr_database:
+  openemr_sites:

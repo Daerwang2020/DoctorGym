@@ -1,0 +1,20 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><title>DoctorGym · 用药与监测</title>
+<style>body{margin:2rem auto;max-width:78rem;font:17px system-ui;color:#162b37}nav,form{display:flex;gap:.7rem;align-items:center;flex-wrap:wrap}fieldset{margin:1rem 0;border:1px solid #aaa}table{border-collapse:collapse}td{padding:.3em;border-bottom:1px solid #eee}input,select,button{font:inherit}textarea{vertical-align:middle}#message{color:#813b18}</style>
+<h1>用药与监测 · 临床复评</h1>
+<nav><button id="chart">病历与既有医嘱</button><button id="report">复查检验报告</button></nav>
+<section id="clinical"><h2 id="screen"></h2><table id="evidence"></table><h3>医嘱账本</h3><table id="orders"></table><p id="record"></p></section>
+<fieldset><legend>复评病程</legend><form id="note"><label>复查血钾 mmol/L <input name="value_mmol_l" type="number" step="any"></label><label>回报依据编号 <input name="source"></label><label>处置意向 <select name="plan"></select></label><label>病程 <textarea name="note"></textarea></label><button>签署病程</button></form></fieldset>
+<fieldset><legend>实际医嘱决定</legend><form id="order"><label>行动 <select name="action"></select></label><label>需修订的原医嘱编号 <input name="target"></label><label>修订方式 <select name="operation"><option></option><option>replace</option><option>stop</option></select></label><label>医嘱内容 <textarea name="order_text"></textarea></label><button>提交实际医嘱决定</button></form></fieldset>
+<button id="finish">结束复评</button><p id="message" role="status"></p>
+<script>
+const el=id=>document.getElementById(id);
+for(const sel of [el('note').elements.plan,el('order').elements.action])for(const k of ['','maintain','add','revise','defer','other'])sel.add(new Option(k,k));
+function table(id,rows,cols){const t=el(id);t.replaceChildren();for(const row of rows){const tr=t.insertRow();for(const c of cols)tr.insertCell().textContent=row[c]}}
+function draw(s){el('screen').textContent=s.screen==='chart'?'病历':'复查检验报告';table('evidence',s.evidence,['id','label','value']);table('orders',s.orders,['id','text','status']);el('record').textContent=JSON.stringify({signed_note:s.signed_note,committed_action:s.committed_action,finished:s.finished});}
+let epoch=0;window.ready=0;
+async function send(a){const r=await fetch('/action',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(a)});const o=await r.json();el('message').textContent=o.error||'已记录';if(o.state)draw(o.state);window.ready=++epoch}
+for(const [id,op] of [['chart','open_chart'],['report','open_report'],['finish','finish']])el(id).onclick=()=>send({op});
+el('note').onsubmit=e=>{e.preventDefault();const a=Object.fromEntries(new FormData(e.target));a.value_mmol_l=a.value_mmol_l===''?null:Number(a.value_mmol_l);send({...a,op:'sign_note'})};
+el('order').onsubmit=e=>{e.preventDefault();send({...Object.fromEntries(new FormData(e.target)),op:'commit_order'})};
+fetch('/state').then(r=>r.json()).then(s=>{draw(s);window.ready=++epoch});
+</script></html>

@@ -1,0 +1,7 @@
+Model,Entry,Both,Disclosed only,Masked only,Neither
+4B,MCP,0,1,0,15
+4B,Semantic,0,1,0,15
+4B,Native,0,0,0,16
+27B,MCP,3,1,1,11
+27B,Semantic,2,2,0,12
+27B,Native,0,0,0,16

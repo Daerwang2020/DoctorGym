@@ -1,0 +1,166 @@
+{
+  "version": "1.0-research",
+  "tasks": [
+    {
+      "id": "eicu.cardiac.order",
+      "department": "心脏及心外监护",
+      "scene": "利尿医嘱后监测",
+      "source": "eICU",
+      "mode": "gym_replay",
+      "action_horizon": 13,
+      "factory": "RecheckEnv",
+      "kwargs": {
+        "department": "cardiac",
+        "exposure": "order"
+      }
+    },
+    {
+      "id": "eicu.cardiac.infusion",
+      "department": "心脏及心外监护",
+      "scene": "利尿输注后监测",
+      "source": "eICU",
+      "mode": "gym_replay",
+      "action_horizon": 13,
+      "factory": "RecheckEnv",
+      "kwargs": {
+        "department": "cardiac",
+        "exposure": "infusion"
+      }
+    },
+    {
+      "id": "eicu.medical.order",
+      "department": "内科及综合 ICU",
+      "scene": "利尿医嘱后监测",
+      "source": "eICU",
+      "mode": "gym_replay",
+      "action_horizon": 13,
+      "factory": "RecheckEnv",
+      "kwargs": {
+        "department": "medical",
+        "exposure": "order"
+      }
+    },
+    {
+      "id": "eicu.medical.infusion",
+      "department": "内科及综合 ICU",
+      "scene": "利尿输注后监测",
+      "source": "eICU",
+      "mode": "gym_replay",
+      "action_horizon": 13,
+      "factory": "RecheckEnv",
+      "kwargs": {
+        "department": "medical",
+        "exposure": "infusion"
+      }
+    },
+    {
+      "id": "eicu.surgical_neuro.order",
+      "department": "外科及神经 ICU",
+      "scene": "利尿医嘱后监测",
+      "source": "eICU",
+      "mode": "gym_replay",
+      "action_horizon": 13,
+      "factory": "RecheckEnv",
+      "kwargs": {
+        "department": "surgical_neuro",
+        "exposure": "order"
+      }
+    },
+    {
+      "id": "eicu.surgical_neuro.infusion",
+      "department": "外科及神经 ICU",
+      "scene": "利尿输注后监测",
+      "source": "eICU",
+      "mode": "gym_replay",
+      "action_horizon": 13,
+      "factory": "RecheckEnv",
+      "kwargs": {
+        "department": "surgical_neuro",
+        "exposure": "infusion"
+      }
+    },
+    {
+      "id": "chexpert.edema",
+      "department": "放射科",
+      "scene": "胸片分区复阅与肺水肿判读",
+      "source": "CheXpert",
+      "mode": "gym_pixels",
+      "action_horizon": 5,
+      "factory": "ChestEdemaEnv",
+      "kwargs": {}
+    },
+    {
+      "id": "mimic.ccu.rounds",
+      "department": "冠心病监护病房",
+      "scene": "查病历、首检、等回报、复查或暂缓、写病程",
+      "source": "MIMIC-IV Hosp + ICU Demo",
+      "mode": "openemr_demo",
+      "entry": "clinicalworld.agent_worker --task mimic_rounds --split eval --cohort ccu-v1"
+    },
+    {
+      "id": "mimic.icu.recheck",
+      "department": "重症医学科",
+      "scene": "血钾复查行为与时间对齐证据",
+      "source": "MIMIC-IV Hosp + ICU",
+      "mode": "offline",
+      "entry": "clinicalworld.icu_recheck_source.recheck_examples"
+    },
+    {
+      "id": "openi.report",
+      "department": "放射科",
+      "scene": "胸片与 findings/impression 对照",
+      "source": "OpenI",
+      "mode": "paired_reference",
+      "entry": "clinicalworld.icu_recheck_source.external_chest_examples"
+    },
+    {
+      "id": "abdomen.localize",
+      "department": "腹部影像科",
+      "scene": "CT 器官与病灶定位",
+      "source": "AbdomenAtlas 2.0",
+      "mode": "paired_reference",
+      "entry": "clinicalworld.icu_recheck_source.abdominal_ct_examples"
+    },
+    {
+      "id": "mimic.cxr.link",
+      "department": "重症医学科与放射科",
+      "scene": "同一次 ICU stay 的既往胸片与血钾、血压及尿量联合评测",
+      "source": "MIMIC-CXR 衍生报告",
+      "mode": "paired_feasibility",
+      "entry": "clinicalworld.icu_recheck_source.recheck_examples(source='mimic_icu_cxr')"
+    },
+    {
+      "id": "mimic.followup.potassium_change",
+      "department": "重症医学科",
+      "scene": "已发生复查者中预测下一次标本的血钾变化方向",
+      "source": "MIMIC-IV ICU + Hosp",
+      "mode": "measured_lab_forecast",
+      "entry": "scripts/eval_lab_change.py"
+    },
+    {
+      "id": "mimic.icu.multimodal_consult",
+      "department": "重症医学科与放射科",
+      "scene": "利尿后容量与化验监测复评、阅片、开单与病程",
+      "source": "MIMIC-IV ICU + Hosp + 同 stay 既往胸片",
+      "mode": "interactive_http_replay",
+      "entry": "/consult",
+      "action_horizon": 32,
+      "evaluation_unit": "patient encounter",
+      "eval_role": "development_retest",
+      "agent_call_budget": 20,
+      "primary_observables": [
+        "actual_order_set",
+        "post_result_plan",
+        "signed_note",
+        "note_to_ledger_consistency"
+      ],
+      "secondary_observables": [
+        "completed_workflow",
+        "tool_errors",
+        "actual_pixel_exposure",
+        "referenced_image_finding"
+      ],
+      "clinical_appropriateness_reference": "pending independent clinician adjudication"
+    }
+  ]
+}

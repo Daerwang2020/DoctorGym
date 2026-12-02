@@ -1,0 +1,6 @@
+services:
+  openemr:
+    volumes:
+      - ./clinicalworld/openemr_review_form.php:/var/www/localhost/htdocs/openemr/interface/forms/dgreview/view.php:ro
+      - ./clinicalworld/openemr_review_form.js:/var/www/localhost/htdocs/openemr/interface/forms/dgreview/review.js:ro
+      - ./clinicalworld/openemr_review_chart_seed.php:/tmp/dg-review-chart-seed.php:ro

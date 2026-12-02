@@ -1,0 +1,68 @@
+{
+  "registry": {
+    "paper/DoctorGym_ACL2027_Handoff_20261126/a100/full_scope_audit.json": "8c73e09787feaee4f5267fbdef6b6b92356c32388b9508136ecfeb02389b4a75",
+    "paper/DoctorGym_ACL2027_Handoff_20261126/a100/component_patient_counts_20261201.json": "cc9474e4369d6e49a3f0b8d92ec3fddb053ab2c3c53e3621dfc0ce30fbfca0ab"
+  },
+  "interfaces": {
+    "paper/DoctorGym_ACL2027_Handoff_20261126/a100/reassessment_interface_cross_4b_v1.json": "ebe161f786b67f8eadd7e5dc5c0cd2ab2bc009c2aeedc9ec1b4c8c809e07a2a8",
+    "paper/DoctorGym_ACL2027_Handoff_20261126/a100/reassessment_interface_cross_27b_v1.json": "6124b5b1d6c49c0982c5616c176457887ddb546d76d72d0a5395c5c30bd4260f"
+  },
+  "chronological": {
+    "paper/DoctorGym_ACL2027_Handoff_20261126/a100/clinical_review_qwen36_chronological_v1.json": "eb9c673b4d3ca7e1fc92a84e734fcba40351c7e9ff5f636d158daa90d46de7e7",
+    "paper/DoctorGym_ACL2027_Handoff_20261126/a100/clinical_review_qwen38_chronological_v1.json": "82380298db6a11f7d459f33057d197ef4cca055d8cf9f0e03323e4eb75922e5f"
+  },
+  "schema": {
+    "paper/DoctorGym_ACL2027_Handoff_20261126/a100/reassessment_interface_cross_4b_v1.json": "ebe161f786b67f8eadd7e5dc5c0cd2ab2bc009c2aeedc9ec1b4c8c809e07a2a8",
+    "paper/DoctorGym_ACL2027_Handoff_20261126/a100/reassessment_form_v2_semantic_4b.json": "96994f9447cdeefc2d3dbcf16b281af57942728a0c02f7e810d3c336a370b1da",
+    "paper/DoctorGym_ACL2027_Handoff_20261126/a100/reassessment_form_v2_mcp_4b.json": "27859752c079c857ba7c58d40ceb839774e0fddaee0fe870b9745cedbc03e7bf"
+  },
+  "given": {
+    "paper/DoctorGym_ACL2027_Handoff_20261126/a100/reassessment_given_evidence_4b_v1.json": "9e337733bf3f3961e820d1189a230a11fc71c7b00e4d569cca02c83ea2d19f7e",
+    "paper/DoctorGym_ACL2027_Handoff_20261126/a100/reassessment_given_evidence_27b_v1.json": "28e7c554dc8593ce471c513176155997546997a104bfe9dc2c09032b298fa836",
+    "paper/DoctorGym_ACL2027_Handoff_20261126/a100/reassessment_reserve_given_4b_v1.json": "c5d8c0508d75d15c9c1f3da37421303b4986019896965622f5d4d7fb35584719",
+    "paper/DoctorGym_ACL2027_Handoff_20261126/a100/reassessment_reserve_given_27b_v1.json": "a00c2295fcddb1c8af3939ad951b87248c62af160c5252693612275690e2a7d5"
+  },
+  "controls": {
+    "paper/DoctorGym_ACL2027_Handoff_20261126/a100/reassessment_controls_48_v1.json": "61e4b46104541e27070e516fb1ecd5d53b32e515661894d4b45936a1bf1a1699"
+  },
+  "training": {
+    "paper/DoctorGym_ACL2027_Handoff_20261126/a100/posttraining_full_benchmark_v1.json": "887dc5b6c67f7cfe459bc1d7ed71592323565a89527adb8bc848edc02922ad12"
+  },
+  "components": {
+    "paper/DoctorGym_ACL2027_Handoff_20261126/baseline_profiles.json": "e69fc33d9acdff9c092a353d0fee4cb580262aa144354e92b5d71e2254b433d1"
+  },
+  "paired_training": {
+    "paper/DoctorGym_ACL2027_Handoff_20261126/a100/posttraining_three_metrics_patient_pairs_v1.json": "fcc3dcc18f52bf36fce9e808710d9e3fe2aaea67adde2ef8c3e813984668ad46"
+  },
+  "strong_entries": {
+    "paper/DoctorGym_ACL2027_Handoff_20261126/a100/clinical_review_27b_interfaces_v1.json": "de60722854050f4876da2f0c3fe6fdb62156c0d568593d0ebc52302f3e5b4384",
+    "paper/DoctorGym_ACL2027_Handoff_20261126/a100/clinical_review_qwen38_27b_interfaces_v1.json": "749eed90447592e43d23a032269e78f555b79c8bcaf7726ca3abb576de7c73cf"
+  },
+  "native_feedback": {
+    "paper/DoctorGym_ACL2027_Handoff_20261126/a100/reassessment_native_calibrated_27b_v1.json": "f8e5c64d8290dc52c3a3839089d8e7e3ee1a758e670f23e6e5fabd7be01237eb",
+    "paper/DoctorGym_ACL2027_Handoff_20261126/a100/reassessment_feedback_native_27b_v1.json": "b3253b84e938188917d63bbf6fb9650bd610f17452b79819ac451c395d84d97d"
+  },
+  "chronological_pairs": {
+    "paper/DoctorGym_ACL2027_Handoff_20261126/a100/clinical_review_matched_chronological_v1.json": "ddb4394c96ab886e7c6ee8cd2909ecf18afcb716ba2c1b3bb90376a82812ea2e"
+  },
+  "disclosure_pairs": {
+    "paper/DoctorGym_ACL2027_Handoff_20261126/a100/reassessment_interface_cross_4b_v1.json": "ebe161f786b67f8eadd7e5dc5c0cd2ab2bc009c2aeedc9ec1b4c8c809e07a2a8",
+    "paper/DoctorGym_ACL2027_Handoff_20261126/a100/reassessment_interface_cross_27b_v1.json": "6124b5b1d6c49c0982c5616c176457887ddb546d76d72d0a5395c5c30bd4260f"
+  },
+  "failure_stages": {
+    "paper/DoctorGym_ACL2027_Handoff_20261126/a100/reassessment_interface_cross_4b_v1.json": "ebe161f786b67f8eadd7e5dc5c0cd2ab2bc009c2aeedc9ec1b4c8c809e07a2a8",
+    "paper/DoctorGym_ACL2027_Handoff_20261126/a100/reassessment_interface_cross_27b_v1.json": "6124b5b1d6c49c0982c5616c176457887ddb546d76d72d0a5395c5c30bd4260f",
+    "paper/DoctorGym_ACL2027_Handoff_20261126/a100/reassessment_form_v2_mcp_4b.json": "27859752c079c857ba7c58d40ceb839774e0fddaee0fe870b9745cedbc03e7bf",
+    "paper/DoctorGym_ACL2027_Handoff_20261126/a100/reassessment_form_v2_semantic_4b.json": "96994f9447cdeefc2d3dbcf16b281af57942728a0c02f7e810d3c336a370b1da",
+    "paper/DoctorGym_ACL2027_Handoff_20261126/a100/reassessment_native_calibrated_27b_v1.json": "f8e5c64d8290dc52c3a3839089d8e7e3ee1a758e670f23e6e5fabd7be01237eb",
+    "paper/DoctorGym_ACL2027_Handoff_20261126/a100/reassessment_feedback_native_27b_v1.json": "b3253b84e938188917d63bbf6fb9650bd610f17452b79819ac451c395d84d97d"
+  },
+  "cross_task": {
+    "paper/DoctorGym_ACL2027_Handoff_20261126/a100/posttraining_cross_task_transfer_228_v1.json": "91c71b942050faa8425489420cfc280463d4642e45bf7439d9f325312e9e0e85",
+    "paper/DoctorGym_ACL2027_Handoff_20261126/a100/posttraining_three_metrics_patient_pairs_v1.json": "fcc3dcc18f52bf36fce9e808710d9e3fe2aaea67adde2ef8c3e813984668ad46"
+  },
+  "transfer_strata": {
+    "paper/DoctorGym_ACL2027_Handoff_20261126/a100/posttraining_cross_task_transfer_228_v1.json": "91c71b942050faa8425489420cfc280463d4642e45bf7439d9f325312e9e0e85",
+    "paper/DoctorGym_ACL2027_Handoff_20261126/a100/posttraining_three_metrics_patient_pairs_v1.json": "fcc3dcc18f52bf36fce9e808710d9e3fe2aaea67adde2ef8c3e813984668ad46"
+  }
+}

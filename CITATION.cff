@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+title: "DoctorGym: Beyond Complete-Chart Shortcuts—Benchmarking Clinical Agents from Autonomous Diagnostic Inquiry to Verified Order Execution"
+message: "If you use DoctorGym in your research, please cite this repository and the accompanying paper."
+type: software
+version: "0.1.0"
+date-released: "2026-12-02"
+license: Apache-2.0
+authors:
+  - name: "DoctorGym Authors"
+keywords:
+  - clinical-agents
+  - medical-benchmark
+  - electronic-health-records
+  - openemr
+  - active-inquiry
+  - reinforcement-learning
+  - model-context-protocol
+repository-code: "https://github.com/Daerwang2020/DoctorGym"
+url: "https://huggingface.co/datasets/Daerwang2020/DoctorGym"

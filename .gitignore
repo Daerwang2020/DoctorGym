@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.clinicalworld/
+.demo-review/
+.env
+runs/
+.DS_Store
+._*
+*.egg-info/
+uv.lock
