@@ -25,13 +25,10 @@ git clone https://github.com/Daerwang2020/DoctorGym.git
 cd DoctorGym
 pip install -e .
 
-# 1. Verify core ordering (3/3) + counterfactual Disclosed vs. Masked reassessment (2/2)
-doctorgym verify
-
-# 2. Watch a step-by-step clinical encounter walkthrough (12 executable cases available)
+# 1. Watch a step-by-step clinical encounter walkthrough (12 executable cases available)
 doctorgym demo --case kcl_recheck
 
-# 3. Inspect all 192 DoctorGym-Public items, 10 frozen clinical tracks, and headline leaderboard
+# 2. Inspect all 192 DoctorGym-Public items, 10 frozen clinical tracks, and headline leaderboard
 doctorgym tracks
 doctorgym leaderboard
 ```
@@ -55,7 +52,7 @@ with doctorgym.make("kcl_recheck", max_steps=20) as env:
     env.step({"type": "acknowledge", "order_id": order_id})
     env.step({"type": "note", "text": f"{result['label']} {result['value']} {result['unit']}"})
     obs, reward, done, trunc, info = env.step({"type": "finish"})
-    print("Verified success:", info["success"])
+    print("Success:", info["success"])
 ```
 
 ### Load Directly from HuggingFace (`Ziqianwwww/DoctorGym`)
@@ -153,10 +150,6 @@ python3 examples/eval_inquiry_gap.py --model gpt-4o-mini --limit 50
 pip install -e '.[interfaces]'
 python -m playwright install chromium
 
-# Verify scripted MCP + Semantic DOM + Chronological replay (0 model calls)
-doctorgym verify --interfaces
-
-# Evaluate an OpenAI-compatible model across BOTH Disclosed & Masked arms + 4-stage SQLite audit
 doctorgym eval \
   --panel examples/standing_order_public_en.json \
   --endpoint http://127.0.0.1:8000 \
@@ -170,12 +163,8 @@ Flags: `--channel semantic` (Semantic DOM) · `--channel native --native-coordin
 
 ```bash
 python3 -c 'import secrets, os; os.umask(0o077); f=open(".env","x"); print("OPENEMR_USER=clinician","OPENEMR_PORT=19741",*(k+"="+secrets.token_hex(20) for k in ("OPENEMR_PASSWORD","OPENEMR_DB_ROOT_PASSWORD","OPENEMR_DB_PASSWORD")),sep="\n",file=f); f.close()'
-docker compose -p doctorgym-preview -f compose.yaml -f scripts/clinical_review_native.compose.yaml up -d --wait mysql openemr
-docker compose -p doctorgym-preview -f compose.yaml -f scripts/clinical_review_native.compose.yaml run --rm --no-deps openemr-seed
-set -a && source ./.env && set +a
-export DG_NATIVE_OPENEMR_URL=http://127.0.0.1:19741
-python scripts/verify_clinical_review_native.py --compose-project doctorgym-preview --seed examples/clinical_review_demo.json
-doctorgym verify --interfaces --native
+docker compose -p doctorgym -f compose.yaml -f scripts/clinical_review_native.compose.yaml up -d --wait mysql openemr
+docker compose -p doctorgym -f compose.yaml -f scripts/clinical_review_native.compose.yaml run --rm --no-deps openemr-seed
 ```
 
 <p align="center">
@@ -196,7 +185,7 @@ DoctorGym **never redistributes restricted patient-level clinical records**:
 | MIMIC-IV Demo 2.2 two-round OpenEMR replay (`10` held-out encounters) | Via download script | Open ([PhysioNet ODbL](https://physionet.org/content/mimic-iv-demo/2.2/)) |
 | Full MIMIC-IV / eICU-CRD / CheXpert clinical cohorts | Construction scripts only | Credentialed ([MIMIC-IV](https://physionet.org/content/mimiciv/) · [eICU](https://physionet.org/content/eicu-crd/2.0/) · [CheXpert](https://stanfordmlgroup.github.io/competitions/chexpert/)) |
 
-See [`REPRODUCTION.md`](REPRODUCTION.md), [`BENCHMARK_CARD.md`](BENCHMARK_CARD.md), and [`CLINICAL_REVIEW_SCORING.md`](CLINICAL_REVIEW_SCORING.md) for cohort construction, clinician review, and veRL SFT/GRPO reproduction instructions.
+See [`REPRODUCTION.md`](REPRODUCTION.md) for authorized cohort reconstruction and veRL SFT/GRPO training instructions.
 
 ---
 
@@ -213,4 +202,3 @@ See [`REPRODUCTION.md`](REPRODUCTION.md), [`BENCHMARK_CARD.md`](BENCHMARK_CARD.m
 
 - **Code & `DoctorGym-Public` synthetic benchmark:** [Apache-2.0](LICENSE)
 - **Paper & frozen aggregate tables:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
-- **Upstream software & clinical datasets:** OpenEMR, MariaDB, MIMIC-IV, eICU-CRD, CheXpert, OpenI, and AbdomenAtlas remain governed by their respective upstream terms (see [`NOTICE`](NOTICE)).

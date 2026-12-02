@@ -1,4 +1,4 @@
-"""Command-line interface for DoctorGym (verify, demo, tracks, leaderboard, eval)."""
+"""Command-line interface for DoctorGym (demo, tracks, leaderboard, eval)."""
 
 from __future__ import annotations
 
@@ -29,15 +29,6 @@ def _run_script(script_name: str, extra_args: List[str]) -> int:
         return 1
     proc = subprocess.run([sys.executable, str(script), *extra_args], cwd=_REPO_ROOT)
     return proc.returncode
-
-
-def _cmd_verify(args: argparse.Namespace) -> int:
-    extra = []
-    if args.interfaces:
-        extra.append("--interfaces")
-    if args.native:
-        extra.append("--native")
-    return _run_script("verify_public_preview.py", extra)
 
 
 def _cmd_demo(args: argparse.Namespace) -> int:
@@ -153,14 +144,9 @@ def _cmd_eval(args: argparse.Namespace) -> int:
 def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(
         prog="doctorgym",
-        description="DoctorGym CLI — verify environments, inspect leaderboards, and evaluate clinical agents.",
+        description="DoctorGym CLI — run clinical encounters, inspect leaderboards, and evaluate agents.",
     )
     sub = parser.add_subparsers(dest="command", required=True)
-
-    p_verify = sub.add_parser("verify", help="Run credential-free verification checks")
-    p_verify.add_argument("--interfaces", action="store_true", help="Include MCP + Semantic DOM + chronological checks")
-    p_verify.add_argument("--native", action="store_true", help="Include native OpenEMR 8.5.0 checks")
-    p_verify.set_defaults(func=_cmd_verify)
 
     p_demo = sub.add_parser("demo", help="Run interactive step-by-step walkthrough on executable timed-ordering cases")
     p_demo.add_argument("--case", default="routine", help="Case ID (e.g. routine, kcl_recheck, lactate_clearance, or all)")

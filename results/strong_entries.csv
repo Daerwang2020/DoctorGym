@@ -1,7 +1,0 @@
-Model,Entry,Report,Read,Sign,Submit,Write,Close,Calls
-Qwen3.6-27B,MCP,9,9,16,16,2,9,64
-Qwen3.6-27B,Semantic,8,8,16,16,2,8,61
-Qwen3.6-27B,Native,15,0,0,0,0,0,320
-Qwen3.8-27B,MCP,15,15,16,16,1,14,83
-Qwen3.8-27B,Semantic,15,15,16,16,1,15,70
-Qwen3.8-27B,Native,16,1,1,1,0,0,317
