@@ -6,7 +6,14 @@ version: "0.1.0"
 date-released: "2026-12-02"
 license: Apache-2.0
 authors:
-  - name: "DoctorGym Authors"
+  - family-names: Wang
+    given-names: Ziqian
+    affiliation: "Department of Automation, Tsinghua University"
+    email: wangziqi24@mail.tsinghua.edu.cn
+  - family-names: Suo
+    given-names: Jinli
+    affiliation: "Department of Automation, Tsinghua University"
+    email: jlsuo@tsinghua.edu.cn
 keywords:
   - clinical-agents
   - medical-benchmark

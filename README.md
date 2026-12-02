@@ -203,9 +203,9 @@ See [`REPRODUCTION.md`](REPRODUCTION.md), [`BENCHMARK_CARD.md`](BENCHMARK_CARD.m
 ## Citation & License
 
 ```bibtex
-@misc{doctorgym2026,
+@misc{wang2026doctorgym,
   title  = {DoctorGym: Beyond Complete-Chart Shortcuts---Benchmarking Clinical Agents from Autonomous Diagnostic Inquiry to Verified Order Execution},
-  author = {DoctorGym Authors},
+  author = {Ziqian Wang and Jinli Suo},
   year   = {2026},
   note   = {Executable clinical benchmark and reinforcement learning environment}
 }
