@@ -2,7 +2,7 @@
 
 from datasets import load_dataset
 
-REPO_ID = "user=Ziqianwwww/DoctorGym"  # Replace with the published HuggingFace dataset ID
+REPO_ID = "Ziqianwwww/DoctorGym"  # Replace with the published HuggingFace dataset ID
 
 
 def main() -> None:

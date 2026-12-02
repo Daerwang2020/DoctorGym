@@ -6,7 +6,7 @@
 [![Paper: CC BY 4.0](https://img.shields.io/badge/Paper-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 [![Python 3.9–3.12](https://img.shields.io/badge/Python-3.9--3.12-3776AB.svg)](https://www.python.org/)
 [![OpenEMR 8.5.0](https://img.shields.io/badge/EHR-OpenEMR%208.5.0-2b7a62.svg)](https://github.com/openemr/openemr)
-[![HuggingFace Dataset](https://img.shields.io/badge/HuggingFace-DoctorGym-FFD21E.svg)](https://huggingface.co/datasets/user=Ziqianwwww/DoctorGym)
+[![HuggingFace Dataset](https://img.shields.io/badge/HuggingFace-DoctorGym-FFD21E.svg)](https://huggingface.co/datasets/Ziqianwwww/DoctorGym)
 
 <p align="center">
   <img src="assets/fig1_architecture.png" alt="DoctorGym architecture and four-stage standing-order verification" width="88%">
